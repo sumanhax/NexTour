@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="190" height="46" viewBox="0 0 190 46" fill="none" role="img" aria-label="NexTour">
+  <g>
+    <path d="M23 4c-7.7 0-14 6.1-14 13.6C9 27 23 42 23 42s14-15 14-24.4C37 10.1 30.7 4 23 4Z" fill="#1781FE"/>
+    <circle cx="23" cy="17" r="6.6" fill="#ffffff"/>
+    <path d="M20 17.2l6.2-2.6-2.5 6.1-.9-2.6-2.8-.9Z" fill="#1781FE"/>
+  </g>
+  <text x="46" y="30" font-family="'Onest','Inter',Arial,sans-serif" font-size="24" font-weight="700" letter-spacing="-0.3">
+    <tspan fill="#071516">Nex</tspan><tspan fill="#1781FE">Tour</tspan>
+  </text>
+</svg>

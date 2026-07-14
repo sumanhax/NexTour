@@ -1,0 +1,78 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+   <meta charset="utf-8">
+   <title>Homestay Management | NexTour</title>
+   <meta name="viewport" content="width=device-width, initial-scale=1">
+   <link rel="shortcut icon" type="image/x-icon" href="../assets/img/logo/favicon.png">
+   <link rel="stylesheet" href="../assets/css/bootstrap.css">
+   <link rel="stylesheet" href="../assets/css/font-awesome-pro.css">
+   <link rel="stylesheet" href="../assets/css/daterangepicker.css">
+   <link rel="stylesheet" href="../assets/css/spacing.css">
+   <link rel="stylesheet" href="../assets/css/main.css">
+   <link rel="stylesheet" href="../assets/css/nextour-theme.css">
+   <link rel="stylesheet" href="../assets/css/dashboard.css">
+</head>
+<body class="nx-dash">
+   <div class="nx-sidebar-overlay"></div>
+   <aside class="nx-sidebar">
+      <div class="nx-sidebar-logo">
+         <a href="../index.html"><img src="../assets/img/logo/nextour-logo-white.svg" alt="NexTour"></a>
+         <div class="nx-sidebar-role">Admin Panel</div>
+      </div>
+      <nav class="nx-sidebar-nav">
+         <ul>
+               <li class="nx-nav-item"><a href="dashboard.html"><i class="fa-solid fa-grid-2"></i> <span>Dashboard</span></a></li>
+               <li class="nx-nav-item"><a href="packages.html"><i class="fa-solid fa-suitcase-rolling"></i> <span>Package Management</span></a></li>
+               <li class="nx-nav-item"><a href="homestays.html"><i class="fa-solid fa-house"></i> <span>Homestay Management</span><span class="nx-nav-badge">4</span></a></li>
+               <li class="nx-nav-item"><a href="bookings.html"><i class="fa-solid fa-calendar-check"></i> <span>Booking Management</span></a></li>
+               <li class="nx-nav-item"><a href="customers.html"><i class="fa-solid fa-users"></i> <span>Customer Management</span></a></li>
+               <li class="nx-nav-item"><a href="vendors.html"><i class="fa-solid fa-user-tie"></i> <span>Vendor Management</span><span class="nx-nav-badge">2</span></a></li>
+               <li class="nx-nav-item"><a href="blogs.html"><i class="fa-solid fa-newspaper"></i> <span>Blog Management</span></a></li>
+               <li class="nx-nav-item"><a href="offers.html"><i class="fa-solid fa-tags"></i> <span>Offers Management</span></a></li>
+               <li class="nx-nav-item"><a href="reviews.html"><i class="fa-solid fa-star"></i> <span>Review Moderation</span><span class="nx-nav-badge">6</span></a></li>
+               <li class="nx-nav-item"><a href="cms.html"><i class="fa-solid fa-file-lines"></i> <span>CMS Pages</span></a></li>
+               <li class="nx-nav-item"><a href="settings.html"><i class="fa-solid fa-gear"></i> <span>Settings</span></a></li>
+            <li class="nx-nav-item"><a href="../index.html"><i class="fa-solid fa-arrow-left-long"></i> <span>Back to site</span></a></li>
+         </ul>
+      </nav>
+   </aside>
+   <div class="nx-main">
+      <header class="nx-topbar">
+         <button class="nx-sidebar-toggle"><i class="fa-solid fa-bars"></i></button>
+         <div class="nx-topbar-search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" placeholder="Search…">
+         </div>
+         <div class="nx-topbar-right">
+            <a href="#" class="nx-topbar-icon"><i class="fa-regular fa-bell"></i><span class="nx-dot"></span></a>
+            <div class="nx-avatar">
+               <img src="../assets/img/team/two/1.jpg" alt="">
+               <div class="nx-avatar-name d-none d-sm-block">Ronit Das<small>Administrator</small></div>
+            </div>
+         </div>
+      </header>
+      <main class="nx-content">
+         <div class="nx-page-head mb-24">
+            <h1 class="nx-page-title">Homestay Management</h1>
+            <div class="nx-breadcrumb">Home / Homestays</div>
+         </div>
+         <div class="nx-card">
+      <div class="nx-card-head">
+         <h3 class="nx-card-title">Homestay Listings</h3>
+         <div class="d-flex gap-2"><input type="text" class="tp-input" style="height:42px;max-width:220px" placeholder="Search…"><a href="#" class="tp-btn tp-btn-sm">Export</a></div>
+      </div>
+      <div class="nx-table-wrap"><table class="nx-table"><thead><tr><th>Property</th><th>Host</th><th>Location</th><th>Price</th><th>Status</th><th>Action</th></tr></thead><tbody><tr><td class="nx-td-user"><img src="../assets/img/tour/01.jpg">Riverside Cottage</td><td>Aarav Sharma</td><td>Sundarbans, WB</td><td>₹2,800/night</td><td><span class="nx-badge nx-badge--pending">Pending</span></td><td><div class="nx-act"><a href="#" class="" title="Review"><i class="fa-solid fa-eye"></i></a><a href="#" class="" title="Approve"><i class="fa-solid fa-check"></i></a><a href="#" class="nx-act-danger" title="Reject"><i class="fa-solid fa-xmark"></i></a></div></td></tr><tr><td class="nx-td-user"><img src="../assets/img/tour/02.jpg">Hilltop Homestay</td><td>Meera Nair</td><td>Munnar, KL</td><td>₹3,500/night</td><td><span class="nx-badge nx-badge--confirmed">Approved</span></td><td><div class="nx-act"><a href="#" class="" title="Review"><i class="fa-solid fa-eye"></i></a><a href="#" class="" title="Approve"><i class="fa-solid fa-check"></i></a><a href="#" class="nx-act-danger" title="Reject"><i class="fa-solid fa-xmark"></i></a></div></td></tr><tr><td class="nx-td-user"><img src="../assets/img/tour/03.jpg">Heritage Haveli</td><td>Vikram Singh</td><td>Jaipur, RJ</td><td>₹4,200/night</td><td><span class="nx-badge nx-badge--pending">Pending</span></td><td><div class="nx-act"><a href="#" class="" title="Review"><i class="fa-solid fa-eye"></i></a><a href="#" class="" title="Approve"><i class="fa-solid fa-check"></i></a><a href="#" class="nx-act-danger" title="Reject"><i class="fa-solid fa-xmark"></i></a></div></td></tr><tr><td class="nx-td-user"><img src="../assets/img/tour/04.jpg">Lakeview Retreat</td><td>Anita Rao</td><td>Nainital, UK</td><td>₹3,100/night</td><td><span class="nx-badge nx-badge--confirmed">Approved</span></td><td><div class="nx-act"><a href="#" class="" title="Review"><i class="fa-solid fa-eye"></i></a><a href="#" class="" title="Approve"><i class="fa-solid fa-check"></i></a><a href="#" class="nx-act-danger" title="Reject"><i class="fa-solid fa-xmark"></i></a></div></td></tr></tbody></table></div>
+      <div class="d-flex justify-content-between align-items-center mt-20"><span class="nx-help">Showing 1–8 of 42</span>
+      <div class="nx-act"><a href="#"><i class="fa-solid fa-angle-left"></i></a><a href="#" class="active">1</a><a href="#">2</a><a href="#">3</a><a href="#"><i class="fa-solid fa-angle-right"></i></a></div></div>
+   </div>
+      </main>
+   </div>
+   <script src="../assets/js/vendor/jquery.js"></script>
+   <script src="../assets/js/bootstrap-bundle.js"></script>
+   <script src="../assets/js/purecounter.js"></script>
+   <script src="../assets/js/moment.min.js"></script>
+   <script src="../assets/js/daterangepicker.js"></script>
+   <script src="../assets/js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+   <meta charset="utf-8">
+   <title>Add / Edit Property | NexTour</title>
+   <meta name="viewport" content="width=device-width, initial-scale=1">
+   <link rel="shortcut icon" type="image/x-icon" href="../assets/img/logo/favicon.png">
+   <link rel="stylesheet" href="../assets/css/bootstrap.css">
+   <link rel="stylesheet" href="../assets/css/font-awesome-pro.css">
+   <link rel="stylesheet" href="../assets/css/daterangepicker.css">
+   <link rel="stylesheet" href="../assets/css/spacing.css">
+   <link rel="stylesheet" href="../assets/css/main.css">
+   <link rel="stylesheet" href="../assets/css/nextour-theme.css">
+   <link rel="stylesheet" href="../assets/css/dashboard.css">
+</head>
+<body class="nx-dash">
+   <div class="nx-sidebar-overlay"></div>
+   <aside class="nx-sidebar">
+      <div class="nx-sidebar-logo">
+         <a href="../index.html"><img src="../assets/img/logo/nextour-logo-white.svg" alt="NexTour"></a>
+         <div class="nx-sidebar-role">Host Dashboard</div>
+      </div>
+      <nav class="nx-sidebar-nav">
+         <ul>
+               <li class="nx-nav-item"><a href="dashboard.html"><i class="fa-solid fa-grid-2"></i> <span>Dashboard</span></a></li>
+               <li class="nx-nav-item"><a href="booking-requests.html"><i class="fa-solid fa-envelope-open-text"></i> <span>Booking Requests</span><span class="nx-nav-badge">3</span></a></li>
+               <li class="nx-nav-item"><a href="properties.html"><i class="fa-solid fa-house"></i> <span>Properties</span></a></li>
+               <li class="nx-nav-item"><a href="rooms.html"><i class="fa-solid fa-bed"></i> <span>Rooms</span></a></li>
+               <li class="nx-nav-item"><a href="images.html"><i class="fa-solid fa-images"></i> <span>Images</span></a></li>
+               <li class="nx-nav-item"><a href="pricing.html"><i class="fa-solid fa-indian-rupee-sign"></i> <span>Pricing</span></a></li>
+               <li class="nx-nav-item"><a href="availability.html"><i class="fa-solid fa-calendar-days"></i> <span>Availability</span></a></li>
+               <li class="nx-nav-item"><a href="profile.html"><i class="fa-solid fa-user"></i> <span>Profile</span></a></li>
+            <li class="nx-nav-item"><a href="../index.html"><i class="fa-solid fa-arrow-left-long"></i> <span>Back to site</span></a></li>
+         </ul>
+      </nav>
+   </aside>
+   <div class="nx-main">
+      <header class="nx-topbar">
+         <button class="nx-sidebar-toggle"><i class="fa-solid fa-bars"></i></button>
+         <div class="nx-topbar-search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" placeholder="Search…">
+         </div>
+         <div class="nx-topbar-right">
+            <a href="#" class="nx-topbar-icon"><i class="fa-regular fa-bell"></i><span class="nx-dot"></span></a>
+            <div class="nx-avatar">
+               <img src="../assets/img/team/two/1.jpg" alt="">
+               <div class="nx-avatar-name d-none d-sm-block">Aarav Sharma<small>Homestay Host</small></div>
+            </div>
+         </div>
+      </header>
+      <main class="nx-content">
+         <div class="nx-page-head mb-24">
+            <h1 class="nx-page-title">Add / Edit Property</h1>
+            <div class="nx-breadcrumb">Home / Properties / Edit</div>
+         </div>
+         <div class="row g-4"><div class="col-xl-8"><div class="nx-card"><h3 class="nx-card-title mb-20">Property Details</h3>
+   <div class="nx-field"><label class="nx-label">Property name</label><input type="text" class="tp-input" placeholder="Riverside Cottage" value=""></div>
+   <div class="row"><div class="col-md-6"><div class="nx-field"><label class="nx-label">Property type</label><select class="tp-input"><option>Entire home</option><option>Private room</option><option>Villa</option><option>Cottage</option></select></div></div><div class="col-md-6"><div class="nx-field"><label class="nx-label">Location</label><input type="text" class="tp-input" placeholder="Sundarbans, West Bengal" value=""></div></div></div>
+   <div class="nx-field"><label class="nx-label">Google Maps link</label><input type="text" class="tp-input" placeholder="https://maps.google.com/…" value=""></div>
+   <div class="nx-field"><label class="nx-label">Description</label><textarea class="tp-input" placeholder="Describe your homestay…"></textarea></div></div>
+   <div class="nx-card"><h3 class="nx-card-title mb-20">Amenities</h3><div class="nx-amenity-grid"><label><input type="checkbox"> WiFi</label><label><input type="checkbox"> Kitchen</label><label><input type="checkbox"> Air Conditioning</label><label><input type="checkbox"> Free Parking</label><label><input type="checkbox"> Hot Water</label><label><input type="checkbox"> Breakfast</label><label><input type="checkbox"> Pet Friendly</label><label><input type="checkbox"> Power Backup</label><label><input type="checkbox"> Bonfire</label><label><input type="checkbox"> Guided Tours</label></div></div>
+   <div class="nx-card"><h3 class="nx-card-title mb-20">House Rules</h3><div class="nx-repeater-row"><input type="text" class="tp-input" placeholder="e.g. Check-in after 1 PM" value=""></div><div class="nx-repeater-row"><input type="text" class="tp-input" placeholder="e.g. No smoking indoors" value=""></div><a href="#" class="tp-btn tp-btn-sm tp-btn-border">+ Add rule</a></div></div>
+   <div class="col-xl-4"><div class="nx-card"><h3 class="nx-card-title mb-20">Photos</h3><div class="nx-upload"><i class="fa-solid fa-cloud-arrow-up"></i><p class="mb-0 mt-10">Upload property photos</p><input type="file" hidden multiple></div><div class="nx-upload-grid"></div></div>
+   <a href="#" class="tp-btn w-100 text-center">Save Property</a></div></div>
+      </main>
+   </div>
+   <script src="../assets/js/vendor/jquery.js"></script>
+   <script src="../assets/js/bootstrap-bundle.js"></script>
+   <script src="../assets/js/purecounter.js"></script>
+   <script src="../assets/js/moment.min.js"></script>
+   <script src="../assets/js/daterangepicker.js"></script>
+   <script src="../assets/js/dashboard.js"></script>
+</body>
+</html>

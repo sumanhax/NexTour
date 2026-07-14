@@ -1,0 +1,72 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+   <meta charset="utf-8">
+   <title>Availability | NexTour</title>
+   <meta name="viewport" content="width=device-width, initial-scale=1">
+   <link rel="shortcut icon" type="image/x-icon" href="../assets/img/logo/favicon.png">
+   <link rel="stylesheet" href="../assets/css/bootstrap.css">
+   <link rel="stylesheet" href="../assets/css/font-awesome-pro.css">
+   <link rel="stylesheet" href="../assets/css/daterangepicker.css">
+   <link rel="stylesheet" href="../assets/css/spacing.css">
+   <link rel="stylesheet" href="../assets/css/main.css">
+   <link rel="stylesheet" href="../assets/css/nextour-theme.css">
+   <link rel="stylesheet" href="../assets/css/dashboard.css">
+</head>
+<body class="nx-dash">
+   <div class="nx-sidebar-overlay"></div>
+   <aside class="nx-sidebar">
+      <div class="nx-sidebar-logo">
+         <a href="../index.html"><img src="../assets/img/logo/nextour-logo-white.svg" alt="NexTour"></a>
+         <div class="nx-sidebar-role">Host Dashboard</div>
+      </div>
+      <nav class="nx-sidebar-nav">
+         <ul>
+               <li class="nx-nav-item"><a href="dashboard.html"><i class="fa-solid fa-grid-2"></i> <span>Dashboard</span></a></li>
+               <li class="nx-nav-item"><a href="booking-requests.html"><i class="fa-solid fa-envelope-open-text"></i> <span>Booking Requests</span><span class="nx-nav-badge">3</span></a></li>
+               <li class="nx-nav-item"><a href="properties.html"><i class="fa-solid fa-house"></i> <span>Properties</span></a></li>
+               <li class="nx-nav-item"><a href="rooms.html"><i class="fa-solid fa-bed"></i> <span>Rooms</span></a></li>
+               <li class="nx-nav-item"><a href="images.html"><i class="fa-solid fa-images"></i> <span>Images</span></a></li>
+               <li class="nx-nav-item"><a href="pricing.html"><i class="fa-solid fa-indian-rupee-sign"></i> <span>Pricing</span></a></li>
+               <li class="nx-nav-item"><a href="availability.html"><i class="fa-solid fa-calendar-days"></i> <span>Availability</span></a></li>
+               <li class="nx-nav-item"><a href="profile.html"><i class="fa-solid fa-user"></i> <span>Profile</span></a></li>
+            <li class="nx-nav-item"><a href="../index.html"><i class="fa-solid fa-arrow-left-long"></i> <span>Back to site</span></a></li>
+         </ul>
+      </nav>
+   </aside>
+   <div class="nx-main">
+      <header class="nx-topbar">
+         <button class="nx-sidebar-toggle"><i class="fa-solid fa-bars"></i></button>
+         <div class="nx-topbar-search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" placeholder="Search…">
+         </div>
+         <div class="nx-topbar-right">
+            <a href="#" class="nx-topbar-icon"><i class="fa-regular fa-bell"></i><span class="nx-dot"></span></a>
+            <div class="nx-avatar">
+               <img src="../assets/img/team/two/1.jpg" alt="">
+               <div class="nx-avatar-name d-none d-sm-block">Aarav Sharma<small>Homestay Host</small></div>
+            </div>
+         </div>
+      </header>
+      <main class="nx-content">
+         <div class="nx-page-head mb-24">
+            <h1 class="nx-page-title">Availability</h1>
+            <div class="nx-breadcrumb">Home / Availability</div>
+         </div>
+         <div class="row g-4"><div class="col-xl-7"><div class="nx-card"><h3 class="nx-card-title mb-20">Availability Calendar</h3>
+   <div class="nx-hs-calendar"><input type="text" class="nx-hs-calendar-input" placeholder="Select dates to block or open" readonly></div>
+   <p class="nx-help mt-15"><span class="nx-badge nx-badge--declined">Blocked</span> dates are hidden from guests. Select dates to block or open them.</p></div></div>
+   <div class="col-xl-5"><div class="nx-card"><h3 class="nx-card-title mb-20">Block Dates</h3>
+   <div class="nx-field"><label class="nx-label">From</label><input type="text" class="tp-input" placeholder="Select date" value=""></div><div class="nx-field"><label class="nx-label">To</label><input type="text" class="tp-input" placeholder="Select date" value=""></div><div class="nx-field"><label class="nx-label">Room</label><select class="tp-input"><option>All rooms</option><option>Deluxe Room</option><option>Family Room</option></select></div>
+   <a href="#" class="tp-btn text-center">Block Selected Dates</a></div></div></div>
+      </main>
+   </div>
+   <script src="../assets/js/vendor/jquery.js"></script>
+   <script src="../assets/js/bootstrap-bundle.js"></script>
+   <script src="../assets/js/purecounter.js"></script>
+   <script src="../assets/js/moment.min.js"></script>
+   <script src="../assets/js/daterangepicker.js"></script>
+   <script src="../assets/js/dashboard.js"></script>
+</body>
+</html>

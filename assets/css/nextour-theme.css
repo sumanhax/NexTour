@@ -1,0 +1,189 @@
+/* ==========================================================================
+   NexTour — Theme overrides (loaded AFTER main.css on every page)
+   Branding: neutral blue/teal travel palette (replaces Turie orange).
+   The heavy lifting of the recolor is done in main.css (token + compiled
+   shades already swapped). This file documents the palette, re-asserts the
+   tokens defensively, and holds NexTour-specific polish.
+   ========================================================================== */
+
+/* ---- Boxed content width: give the site clear left/right gutters ----
+   (the template stretched .container to 1630px at large screens) */
+@media (min-width: 1400px) {
+  .container { max-width: 1300px; }
+  .container-1856, .container-1800, .container-1876, .container-1630, .container-1350 { max-width: 1340px; }
+}
+@media (min-width: 1200px) and (max-width: 1399.98px) {
+  .container { max-width: 1120px; }
+}
+
+:root {
+  /* Primary brand — blue #1781FE (CTAs, links, accents) */
+  --tp-theme-1: #1781FE;
+  --nx-theme-dark: #0F63D6;   /* hover / pressed */
+  --nx-theme-light: #E7F1FF;  /* pale section tint */
+  --nx-theme-soft: #CFE2FF;   /* borders / chips */
+
+  /* Secondary warm accent — used ONLY for discount / "sale" badges */
+  --nx-accent: #0B3D91;
+
+  /* Neutral section tints (cool) */
+  --tp-common-petals: #E7F1FF;
+  --nx-tint-2: #EEF5FF;
+
+  /* Kept from template */
+  --tp-common-black: #071516;
+  --tp-common-yellow: #FFC107; /* rating stars */
+  --nx-success: #2FA36B;
+  --nx-warning: #E0A100;
+  --nx-danger: #D64545;
+}
+
+/* Prevent horizontal scroll from the off-screen (position:fixed) offcanvas panel
+   and decorative shapes. Use `clip` (not `hidden`) — `hidden` creates a scroll
+   container that breaks position:sticky (the stacking service cards / sticky titles). */
+html, body { overflow-x: clip; }
+
+/* The .tp-tour-badge is only a positioned flex CONTAINER; the coloured pill is
+   its .discount / .trending child (already blue). No bg on the container, or a
+   square shows behind the rounded pill. */
+.tp-tour-badge { background-color: transparent; }
+
+/* Card CTA stays on a single line (outline style — matches the original template) */
+.tp-tour-btn { flex: 0 0 auto; }
+.tp-tour-btn a,
+.tp-tour-btn .tp-btn-sm { white-space: nowrap; }
+
+/* Homepage package tabs: 3 wider cards per row on large screens so titles fit two
+   lines (matches the original template's proportions) and rows keep their gap. */
+@media (min-width: 1400px) {
+  .tp-tour-area .tab-content .row > [class*="col-"] {
+    flex: 0 0 auto; max-width: 33.3333%; width: 33.3333%;
+  }
+}
+
+/* Compact hero booking form + vertically-centred fields */
+.tp-booking-6-form { max-width: 1080px; margin-left: auto; margin-right: auto; }
+
+/* Remove the white band between the hero water and the services section:
+   pull the light-blue services block up under the floating booking form. */
+.tp-booking-form-area { position: relative; z-index: 3; }
+/* light-blue connects up under the form (no white band) + comfortable breathing
+   room between the floating form and the section content */
+.nx-services-redirect { margin-top: -110px; padding-top: 210px; padding-bottom: 20px; position: relative; z-index: 1; }
+
+/* Preloader: recolor the orange plane + earth to the blue brand */
+#loading .plane-img,
+#loading .earth { filter: hue-rotate(186deg) saturate(1.15); }
+#loading .earth { border-color: rgba(23, 129, 254, 0.09); }
+
+/* Offer banner cards: match the original's wide-rectangle look. The promo banners
+   use a wider container (like the original) + trimmed height so they read as
+   landscape rectangles rather than squares at the boxed width. */
+.tp-offer-3-banner { padding-top: 36px; padding-bottom: 36px; display: flex; align-items: center; }
+.tp-offer-3-banner .tp-offer-banner-title.fs-62 { font-size: 52px; margin-bottom: 6px; }
+@media (min-width: 1400px) {
+  /* promo banners keep the original template's wide container so they read as
+     landscape rectangles (the rest of the site stays boxed) */
+  .tp-offer-banner-area .container { max-width: 1630px; }
+}
+/* 'Save Up To 50%' brush badge is an orange raster image — shift it to blue */
+.tp-offer-banner-subtitle img { filter: hue-rotate(195deg) saturate(1.1); }
+
+/* Sticky-stacking service cards — 2 per row, stacking in PAIRS (halves scroll).
+   The pair is the sticky unit; its opaque bg fully covers the pair below. */
+.tp-chose-area .tp-chose-item { position: static; height: 100%; }
+/* transparent pair (each card reads as its own unit) + STAGGERED sticky tops so
+   each pair settles a little lower than the last — a stacked "book pages" look */
+.nx-chose-pair { position: sticky; background-color: transparent; }
+.nx-chose-pair:nth-child(1) { top: 110px; }
+.nx-chose-pair:nth-child(2) { top: 140px; }
+.nx-chose-pair:nth-child(3) { top: 170px; }
+.nx-chose-mini { height: 100%; min-height: 210px; }
+/* tighter gaps between stacking groups → shorter sticky scroll zone (less empty space) */
+.nx-chose-pair.mb-40 { margin-bottom: 24px; }
+.nx-chose-mini-inner { padding: 30px 26px 28px; display: flex; flex-direction: column; height: 100%; }
+.nx-chose-mini-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+.nx-chose-mini .tp-chose-numbar { font-size: 58px; margin-bottom: 0; }
+.nx-chose-mini .tp-chose-title { font-size: 20px; }
+.nx-chose-mini .tp-chose-dec { font-size: 14px; }
+.nx-chose-mini-btn { margin-top: auto; }
+.nx-chose-icon-sm {
+  width: 58px; height: 58px; border-radius: 50%; background: rgba(255, 255, 255, .8);
+  display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 24px rgba(7, 21, 22, .06); flex: 0 0 auto;
+}
+.nx-chose-icon-sm i { font-size: 25px; color: var(--tp-theme-1); }
+/* left title fits the narrower col-xl-3 */
+.tp-chose-area .tp-chose-section-title .tp-section-title { font-size: 40px; }
+@media (max-width: 991px) { .nx-chose-pair { position: static; background: transparent; } }
+
+/* Blog-details 'Latest Posts' sidebar thumbnails — constrain size (no desktop size in template) */
+.rc-post-thumb img { width: 92px; height: 92px; object-fit: cover; }
+
+/* Review/comment avatars (blog-details, package/homestay reviews) — constrain size */
+.tp-tour-review-avater-thumb img { width: 76px; height: 76px; object-fit: cover; border-radius: 50%; }
+
+/* Slightly darker teal on primary button hover for contrast */
+.tp-btn:hover { background-color: var(--nx-theme-dark); }
+
+/* Fix: tp-btn + tp-btn-sm combo (small SOLID button). tp-btn-sm alone is an
+   outline button with teal text; combined with tp-btn's teal bg it was invisible. */
+.tp-btn.tp-btn-sm {
+  color: #fff; background: var(--tp-theme-1); border: none;
+  padding: 9px 20px; font-size: 14px; border-radius: 50px;
+}
+.tp-btn.tp-btn-sm:hover { color: #fff; background: var(--nx-theme-dark); }
+/* Outline variant used on some CTAs */
+.tp-btn-border {
+  color: var(--tp-common-black); background: transparent;
+  border: 1px solid var(--tp-border-1); border-radius: 50px; padding: 14px 24px;
+  display: inline-block; line-height: 1; transition: all .3s ease; font-weight: 500;
+}
+.tp-btn-border:hover { border-color: var(--tp-theme-1); color: var(--tp-theme-1); }
+
+/* Focus ring for accessibility (keyboard nav) on interactive controls */
+a:focus-visible,
+button:focus-visible,
+.tp-input:focus-visible,
+.tp-select:focus-visible {
+  outline: 2px solid var(--tp-theme-1);
+  outline-offset: 2px;
+}
+
+/* "Book Services" redirect tiles — subtle teal hover lift (reuses tp-service markup) */
+.nx-redirect-item { transition: transform .3s ease, box-shadow .3s ease; }
+.nx-redirect-item:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(23,129,254,.12); }
+
+/* --- Dark footer (NexTour) link + input styling --- */
+.tp-footer-6 { background-color: #0A2540; }
+.nx-footer-menu ul { list-style: none; margin: 0; padding: 0; }
+.tp-footer-6 .nx-footer-menu a,
+.nx-footer-menu a { color: #c4d2d4; transition: color .2s ease; }
+.tp-footer-6 .nx-footer-menu a:hover,
+.nx-footer-menu a:hover { color: var(--tp-theme-1); }
+.tp-footer-6 .tp-footer-subscribe-form .tp-input {
+  background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); color: #fff;
+}
+.tp-footer-6 .tp-footer-subscribe-form .tp-input::placeholder { color: #8fa2a4; }
+.nx-footer-contact a:hover { color: var(--tp-theme-1) !important; }
+
+/* --- Redirect service tiles section --- */
+.nx-redirect-item {
+  display: block; background: #fff; border: 1px solid var(--tp-border-1); border-radius: 16px;
+  padding: 30px 24px; text-align: center; height: 100%;
+}
+.nx-redirect-icon {
+  width: 66px; height: 66px; margin: 0 auto 18px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--nx-theme-light); color: var(--tp-theme-1); font-size: 26px;
+}
+.nx-redirect-item h4 { font-size: 18px; margin-bottom: 8px; color: var(--tp-common-black); }
+.nx-redirect-item p { font-size: 14px; color: var(--tp-grey-1); margin-bottom: 16px; }
+.nx-redirect-item .nx-redirect-link { font-weight: 600; color: var(--tp-theme-1); font-size: 14px; }
+.nx-redirect-item .nx-redirect-link i { font-size: 12px; margin-left: 4px; }
+
+/* Testimonial avatar: template sized it by the image's natural dimensions;
+   constrain to a small circle so replaced (large) photos render correctly. */
+.tp-testimonial-user img {
+  width: 56px; height: 56px; min-width: 56px; border-radius: 50%;
+  object-fit: cover; flex: 0 0 auto;
+}

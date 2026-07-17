@@ -1,75 +1,206 @@
-<!doctype html>
-<html class="no-js" lang="en">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-   <meta charset="utf-8">
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
    <title>Add / Edit Property | NexTour</title>
-   <meta name="viewport" content="width=device-width, initial-scale=1">
-   <link rel="shortcut icon" type="image/x-icon" href="../assets/img/logo/favicon.png">
-   <link rel="stylesheet" href="../assets/css/bootstrap.css">
-   <link rel="stylesheet" href="../assets/css/font-awesome-pro.css">
-   <link rel="stylesheet" href="../assets/css/daterangepicker.css">
-   <link rel="stylesheet" href="../assets/css/spacing.css">
-   <link rel="stylesheet" href="../assets/css/main.css">
-   <link rel="stylesheet" href="../assets/css/nextour-theme.css">
-   <link rel="stylesheet" href="../assets/css/dashboard.css">
+   <link rel="icon" type="image/png" href="../assets/img/logo/favicon.png" sizes="16x16">
+   <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+   <link rel="stylesheet" href="../assets/dash/css/remixicon.css">
+   <link rel="stylesheet" href="../assets/dash/css/lib/apexcharts.css">
+   <link rel="stylesheet" href="../assets/dash/css/style.css">
 </head>
-<body class="nx-dash">
-   <div class="nx-sidebar-overlay"></div>
-   <aside class="nx-sidebar">
-      <div class="nx-sidebar-logo">
-         <a href="../index.html"><img src="../assets/img/logo/nextour-logo-white.svg" alt="NexTour"></a>
-         <div class="nx-sidebar-role">Host Dashboard</div>
+<body class="dark:bg-neutral-800 bg-neutral-100 dark:text-white">
+   <aside class="sidebar">
+      <button type="button" class="sidebar-close-btn !mt-4"><i class="ri-close-line"></i></button>
+      <div>
+         <a href="../index.html" class="sidebar-logo">
+            <img src="../assets/img/logo/nextour-logo2.png" alt="NexTour" class="light-logo">
+            <img src="../assets/img/logo/nextour-logo2-white.png" alt="NexTour" class="dark-logo">
+            <img src="../assets/img/logo/nextour-icon.svg" alt="NexTour" class="logo-icon">
+         </a>
       </div>
-      <nav class="nx-sidebar-nav">
-         <ul>
-               <li class="nx-nav-item"><a href="dashboard.html"><i class="fa-solid fa-grid-2"></i> <span>Dashboard</span></a></li>
-               <li class="nx-nav-item"><a href="booking-requests.html"><i class="fa-solid fa-envelope-open-text"></i> <span>Booking Requests</span><span class="nx-nav-badge">3</span></a></li>
-               <li class="nx-nav-item"><a href="properties.html"><i class="fa-solid fa-house"></i> <span>Properties</span></a></li>
-               <li class="nx-nav-item"><a href="rooms.html"><i class="fa-solid fa-bed"></i> <span>Rooms</span></a></li>
-               <li class="nx-nav-item"><a href="images.html"><i class="fa-solid fa-images"></i> <span>Images</span></a></li>
-               <li class="nx-nav-item"><a href="pricing.html"><i class="fa-solid fa-indian-rupee-sign"></i> <span>Pricing</span></a></li>
-               <li class="nx-nav-item"><a href="availability.html"><i class="fa-solid fa-calendar-days"></i> <span>Availability</span></a></li>
-               <li class="nx-nav-item"><a href="profile.html"><i class="fa-solid fa-user"></i> <span>Profile</span></a></li>
-            <li class="nx-nav-item"><a href="../index.html"><i class="fa-solid fa-arrow-left-long"></i> <span>Back to site</span></a></li>
+      <div class="sidebar-menu-area">
+         <ul class="sidebar-menu" id="sidebar-menu">
+            <li class="sidebar-menu-group-title">Host Dashboard</li>
+            <li class="sidebar-menu-group-title">Main</li>
+            <li>
+               <a href="dashboard.html"><i class="ri-dashboard-line menu-icon"></i><span>Dashboard</span></a>
+            </li>
+            <li>
+               <a href="booking-requests.html"><i class="ri-calendar-check-line menu-icon"></i><span>Booking Requests</span><span class="ms-auto text-xs font-semibold bg-primary-600 text-white rounded-full w-5 h-5 flex justify-center items-center shrink-0">3</span></a>
+            </li>
+            <li class="sidebar-menu-group-title">Property</li>
+            <li>
+               <a href="properties.html"><i class="ri-home-4-line menu-icon"></i><span>Properties</span></a>
+            </li>
+            <li>
+               <a href="rooms.html"><i class="ri-hotel-bed-line menu-icon"></i><span>Rooms</span></a>
+            </li>
+            <li>
+               <a href="images.html"><i class="ri-image-line menu-icon"></i><span>Images</span></a>
+            </li>
+            <li>
+               <a href="pricing.html"><i class="ri-money-dollar-circle-line menu-icon"></i><span>Pricing</span></a>
+            </li>
+            <li>
+               <a href="availability.html"><i class="ri-calendar-line menu-icon"></i><span>Availability</span></a>
+            </li>
+            <li class="sidebar-menu-group-title">Account</li>
+            <li>
+               <a href="profile.html"><i class="ri-user-line menu-icon"></i><span>Profile</span></a>
+            </li>
+            <li class="sidebar-menu-group-title">&nbsp;</li>
+            <li>
+               <a href="../index.html"><i class="ri-arrow-left-line menu-icon"></i><span>Back to site</span></a>
+            </li>
          </ul>
-      </nav>
+      </div>
    </aside>
-   <div class="nx-main">
-      <header class="nx-topbar">
-         <button class="nx-sidebar-toggle"><i class="fa-solid fa-bars"></i></button>
-         <div class="nx-topbar-search">
-            <i class="fa-solid fa-magnifying-glass"></i>
-            <input type="text" placeholder="Search…">
-         </div>
-         <div class="nx-topbar-right">
-            <a href="#" class="nx-topbar-icon"><i class="fa-regular fa-bell"></i><span class="nx-dot"></span></a>
-            <div class="nx-avatar">
-               <img src="../assets/img/team/two/1.jpg" alt="">
-               <div class="nx-avatar-name d-none d-sm-block">Aarav Sharma<small>Homestay Host</small></div>
+   <main class="dashboard-main">
+      <div class="navbar-header border-b border-neutral-200 dark:border-neutral-600">
+         <div class="flex items-center justify-between">
+            <div class="col-auto">
+               <div class="flex flex-wrap items-center gap-[16px]">
+                  <button type="button" class="sidebar-toggle">
+                     <i class="ri-menu-line icon non-active text-2xl"></i>
+                     <i class="ri-arrow-right-line icon active text-2xl"></i>
+                  </button>
+                  <button type="button" class="sidebar-mobile-toggle d-flex !leading-[0]">
+                     <i class="ri-menu-line !text-[30px]"></i>
+                  </button>
+                  <form class="navbar-search">
+                     <input type="text" name="search" placeholder="Search">
+                     <i class="ri-search-line icon"></i>
+                  </form>
+               </div>
+            </div>
+            <div class="col-auto">
+               <div class="flex flex-wrap items-center gap-3">
+                  <button type="button" id="theme-toggle" class="w-10 h-10 bg-neutral-200 dark:bg-neutral-700 dark:text-white rounded-full flex justify-center items-center">
+                     <span id="theme-toggle-dark-icon" class="hidden"><i class="ri-sun-line"></i></span>
+                     <span id="theme-toggle-light-icon" class="hidden"><i class="ri-moon-line"></i></span>
+                  </button>
+                  <button data-dropdown-toggle="dropdownNotification" class="has-indicator w-10 h-10 bg-neutral-200 dark:bg-neutral-700 rounded-full flex justify-center items-center" type="button">
+                     <i class="ri-notification-3-line text-neutral-900 dark:text-white text-xl"></i>
+                  </button>
+                  <div id="dropdownNotification" class="z-10 hidden bg-white dark:bg-neutral-700 rounded-2xl overflow-hidden shadow-lg max-w-[394px] w-full">
+                     <div class="py-3 px-4 rounded-lg bg-primary-50 dark:bg-primary-600/25 m-4 flex items-center justify-between gap-2">
+                        <h6 class="text-lg text-neutral-900 dark:text-white font-semibold mb-0">Notifications</h6>
+                        <span class="w-10 h-10 bg-white dark:bg-neutral-600 text-primary-600 dark:text-white font-bold flex justify-center items-center rounded-full">03</span>
+                     </div>
+                     <div class="scroll-sm !border-t-0">
+                        <div class="max-h-[400px] overflow-y-auto">
+                           <a href="javascript:void(0)" class="flex px-4 py-3 hover:bg-gray-100 dark:hover:bg-gray-600 justify-between gap-1">
+                              <div class="flex items-center gap-3">
+                                 <div class="w-11 h-11 bg-success-100 dark:bg-success-600/25 text-success-600 flex justify-center items-center rounded-full shrink-0"><i class="ri-check-line text-xl"></i></div>
+                                 <div><h6 class="text-sm font-semibold mb-1">Booking confirmed</h6><p class="mb-0 text-sm line-clamp-1">Goa Beach Escape is confirmed</p></div>
+                              </div>
+                              <span class="text-sm text-neutral-500 shrink-0">2h</span>
+                           </a>
+                           <a href="javascript:void(0)" class="flex px-4 py-3 hover:bg-gray-100 dark:hover:bg-gray-600 justify-between gap-1">
+                              <div class="flex items-center gap-3">
+                                 <div class="w-11 h-11 bg-primary-100 dark:bg-primary-600/25 text-primary-600 flex justify-center items-center rounded-full shrink-0"><i class="ri-home-4-line text-xl"></i></div>
+                                 <div><h6 class="text-sm font-semibold mb-1">New homestay request</h6><p class="mb-0 text-sm line-clamp-1">Riverside Cottage awaits review</p></div>
+                              </div>
+                              <span class="text-sm text-neutral-500 shrink-0">1d</span>
+                           </a>
+                        </div>
+                     </div>
+                  </div>
+                  <button data-dropdown-toggle="dropdownProfile" class="flex justify-center items-center rounded-full" type="button">
+                     <img src="../assets/img/team/two/1.jpg" alt="user" class="w-10 h-10 object-cover rounded-full">
+                  </button>
+                  <div id="dropdownProfile" class="z-10 hidden bg-white dark:bg-neutral-700 rounded-lg shadow-lg dropdown-menu-sm p-3">
+                     <div class="py-3 px-4 rounded-lg bg-primary-50 dark:bg-primary-600/25 mb-4 flex items-center justify-between gap-2">
+                        <div>
+                           <h6 class="text-lg text-neutral-900 dark:text-white font-semibold mb-0" id="nx-user-name">Aarav Sharma</h6>
+                           <span class="text-neutral-500 dark:text-neutral-300" id="nx-user-role">Homestay Host</span>
+                        </div>
+                     </div>
+                     <ul class="flex flex-col">
+                        <li><a class="text-black dark:text-white px-0 py-2 hover:text-primary-600 flex items-center gap-4" href="profile.html"><i class="ri-user-line text-xl"></i> My Profile</a></li>
+                        <li><a class="text-black dark:text-white px-0 py-2 hover:text-primary-600 flex items-center gap-4" href="../index.html"><i class="ri-arrow-left-line text-xl"></i> Back to site</a></li>
+                        <li><a class="text-black dark:text-white px-0 py-2 hover:text-danger-600 flex items-center gap-4" href="javascript:void(0)" id="nx-logout"><i class="ri-logout-box-r-line text-xl"></i> Log Out</a></li>
+                     </ul>
+                  </div>
+               </div>
             </div>
          </div>
-      </header>
-      <main class="nx-content">
-         <div class="nx-page-head mb-24">
-            <h1 class="nx-page-title">Add / Edit Property</h1>
-            <div class="nx-breadcrumb">Home / Properties / Edit</div>
+      </div>
+      <div class="dashboard-main-body">
+         <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+            <h6 class="font-semibold mb-0 dark:text-white">Add / Edit Property</h6>
+            <ul class="flex items-center gap-[6px]"><li class="font-medium"><span class="dark:text-white">Home</span></li><li class="dark:text-white">-</li><li class="font-medium"><span class="dark:text-white">Properties</span></li><li class="dark:text-white">-</li><li class="font-medium dark:text-white">Edit</li></ul>
+         </div><div class="grid grid-cols-1 xl:grid-cols-12 gap-6"><div class="xl:col-span-8">
+               <div class="card h-full p-0 rounded-xl border-0 overflow-hidden">
+                  <div class="card-header border-b border-neutral-200 dark:border-neutral-600 bg-white dark:bg-neutral-700 py-4 px-6">
+                     <h6 class="card-title mb-0 text-lg">Property Details</h6>
+                  </div>
+                  <div class="card-body p-6">
+                        <div class="mb-5">
+                           <label class="inline-block font-semibold text-neutral-600 dark:text-neutral-200 text-sm mb-2">Property name <span class="text-danger-600">*</span></label>
+                           <input type="text" class="form-control rounded-lg" placeholder="Riverside Cottage">
+                        </div><div class="grid grid-cols-1 md:grid-cols-2 gap-x-5">
+                        <div class="mb-5">
+                           <label class="inline-block font-semibold text-neutral-600 dark:text-neutral-200 text-sm mb-2">Property type</label>
+                           <select class="form-control rounded-lg form-select"><option>Entire home</option><option>Private room</option><option>Villa</option><option>Cottage</option></select>
+                        </div>
+                        <div class="mb-5">
+                           <label class="inline-block font-semibold text-neutral-600 dark:text-neutral-200 text-sm mb-2">Location <span class="text-danger-600">*</span></label>
+                           <input type="text" class="form-control rounded-lg" placeholder="Sundarbans, West Bengal">
+                        </div></div>
+                        <div class="mb-5">
+                           <label class="inline-block font-semibold text-neutral-600 dark:text-neutral-200 text-sm mb-2">Google Maps link</label>
+                           <input type="text" class="form-control rounded-lg" placeholder="https://maps.google.com/…">
+                        </div>
+                        <div class="mb-5">
+                           <label class="inline-block font-semibold text-neutral-600 dark:text-neutral-200 text-sm mb-2">Description</label>
+                           <textarea class="form-control rounded-lg" placeholder="Describe your homestay…" rows="4"></textarea>
+                        </div></div>
+               </div>
+               <div class="card h-full p-0 rounded-xl border-0 overflow-hidden">
+                  <div class="card-header border-b border-neutral-200 dark:border-neutral-600 bg-white dark:bg-neutral-700 py-4 px-6">
+                     <h6 class="card-title mb-0 text-lg">Amenities</h6>
+                  </div>
+                  <div class="card-body p-6"><div class="grid grid-cols-2 md:grid-cols-3 gap-3"><div class="form-check style-check flex items-center"><input class="form-check-input rounded border border-neutral-400" type="checkbox" id="am0"><label class="ms-2 form-check-label" for="am0">WiFi</label></div><div class="form-check style-check flex items-center"><input class="form-check-input rounded border border-neutral-400" type="checkbox" id="am1"><label class="ms-2 form-check-label" for="am1">Kitchen</label></div><div class="form-check style-check flex items-center"><input class="form-check-input rounded border border-neutral-400" type="checkbox" id="am2"><label class="ms-2 form-check-label" for="am2">Air Conditioning</label></div><div class="form-check style-check flex items-center"><input class="form-check-input rounded border border-neutral-400" type="checkbox" id="am3"><label class="ms-2 form-check-label" for="am3">Free Parking</label></div><div class="form-check style-check flex items-center"><input class="form-check-input rounded border border-neutral-400" type="checkbox" id="am4"><label class="ms-2 form-check-label" for="am4">Hot Water</label></div><div class="form-check style-check flex items-center"><input class="form-check-input rounded border border-neutral-400" type="checkbox" id="am5"><label class="ms-2 form-check-label" for="am5">Breakfast</label></div><div class="form-check style-check flex items-center"><input class="form-check-input rounded border border-neutral-400" type="checkbox" id="am6"><label class="ms-2 form-check-label" for="am6">Pet Friendly</label></div><div class="form-check style-check flex items-center"><input class="form-check-input rounded border border-neutral-400" type="checkbox" id="am7"><label class="ms-2 form-check-label" for="am7">Power Backup</label></div><div class="form-check style-check flex items-center"><input class="form-check-input rounded border border-neutral-400" type="checkbox" id="am8"><label class="ms-2 form-check-label" for="am8">Bonfire</label></div><div class="form-check style-check flex items-center"><input class="form-check-input rounded border border-neutral-400" type="checkbox" id="am9"><label class="ms-2 form-check-label" for="am9">Guided Tours</label></div></div></div>
+               </div>
+               <div class="card h-full p-0 rounded-xl border-0 overflow-hidden">
+                  <div class="card-header border-b border-neutral-200 dark:border-neutral-600 bg-white dark:bg-neutral-700 py-4 px-6">
+                     <h6 class="card-title mb-0 text-lg">House Rules</h6>
+                  </div>
+                  <div class="card-body p-6">
+                        <div class="mb-5">
+                           <label class="inline-block font-semibold text-neutral-600 dark:text-neutral-200 text-sm mb-2">Rule</label>
+                           <input type="text" class="form-control rounded-lg" placeholder="e.g. Check-in after 1 PM">
+                        </div>
+                        <div class="mb-5">
+                           <label class="inline-block font-semibold text-neutral-600 dark:text-neutral-200 text-sm mb-2">Rule</label>
+                           <input type="text" class="form-control rounded-lg" placeholder="e.g. No smoking indoors">
+                        </div><button type="button" class="btn btn-outline-primary text-sm px-4 py-2 rounded-lg">+ Add rule</button></div>
+               </div></div><div class="xl:col-span-4">
+               <div class="card h-full p-0 rounded-xl border-0 overflow-hidden">
+                  <div class="card-header border-b border-neutral-200 dark:border-neutral-600 bg-white dark:bg-neutral-700 py-4 px-6">
+                     <h6 class="card-title mb-0 text-lg">Photos</h6>
+                  </div>
+                  <div class="card-body p-6"><div class="border border-dashed border-neutral-300 dark:border-neutral-600 rounded-lg p-8 text-center bg-neutral-50 dark:bg-neutral-800 cursor-pointer hover:border-primary-600">
+                              <i class="ri-upload-cloud-2-line text-3xl text-primary-600"></i>
+                              <p class="mt-2 mb-0 text-sm text-secondary-light">Upload property photos</p>
+                              <input type="file" hidden>
+                           </div></div>
+               </div><button type="submit" class="btn btn-primary w-full py-3 rounded-lg">Save Property</button></div></div>
+      </div>
+      <footer class="d-footer">
+         <div class="flex items-center justify-between gap-3 flex-wrap">
+            <p class="mb-0">© 2026 NexTour. All Rights Reserved.</p>
+            <p class="mb-0">Your next journey starts here.</p>
          </div>
-         <div class="row g-4"><div class="col-xl-8"><div class="nx-card"><h3 class="nx-card-title mb-20">Property Details</h3>
-   <div class="nx-field"><label class="nx-label">Property name</label><input type="text" class="tp-input" placeholder="Riverside Cottage" value=""></div>
-   <div class="row"><div class="col-md-6"><div class="nx-field"><label class="nx-label">Property type</label><select class="tp-input"><option>Entire home</option><option>Private room</option><option>Villa</option><option>Cottage</option></select></div></div><div class="col-md-6"><div class="nx-field"><label class="nx-label">Location</label><input type="text" class="tp-input" placeholder="Sundarbans, West Bengal" value=""></div></div></div>
-   <div class="nx-field"><label class="nx-label">Google Maps link</label><input type="text" class="tp-input" placeholder="https://maps.google.com/…" value=""></div>
-   <div class="nx-field"><label class="nx-label">Description</label><textarea class="tp-input" placeholder="Describe your homestay…"></textarea></div></div>
-   <div class="nx-card"><h3 class="nx-card-title mb-20">Amenities</h3><div class="nx-amenity-grid"><label><input type="checkbox"> WiFi</label><label><input type="checkbox"> Kitchen</label><label><input type="checkbox"> Air Conditioning</label><label><input type="checkbox"> Free Parking</label><label><input type="checkbox"> Hot Water</label><label><input type="checkbox"> Breakfast</label><label><input type="checkbox"> Pet Friendly</label><label><input type="checkbox"> Power Backup</label><label><input type="checkbox"> Bonfire</label><label><input type="checkbox"> Guided Tours</label></div></div>
-   <div class="nx-card"><h3 class="nx-card-title mb-20">House Rules</h3><div class="nx-repeater-row"><input type="text" class="tp-input" placeholder="e.g. Check-in after 1 PM" value=""></div><div class="nx-repeater-row"><input type="text" class="tp-input" placeholder="e.g. No smoking indoors" value=""></div><a href="#" class="tp-btn tp-btn-sm tp-btn-border">+ Add rule</a></div></div>
-   <div class="col-xl-4"><div class="nx-card"><h3 class="nx-card-title mb-20">Photos</h3><div class="nx-upload"><i class="fa-solid fa-cloud-arrow-up"></i><p class="mb-0 mt-10">Upload property photos</p><input type="file" hidden multiple></div><div class="nx-upload-grid"></div></div>
-   <a href="#" class="tp-btn w-100 text-center">Save Property</a></div></div>
-      </main>
-   </div>
-   <script src="../assets/js/vendor/jquery.js"></script>
-   <script src="../assets/js/bootstrap-bundle.js"></script>
-   <script src="../assets/js/purecounter.js"></script>
-   <script src="../assets/js/moment.min.js"></script>
-   <script src="../assets/js/daterangepicker.js"></script>
-   <script src="../assets/js/dashboard.js"></script>
+      </footer>
+   </main>
+   <script src="../assets/dash/js/lib/jquery-3.7.1.min.js"></script>
+   <script src="../assets/dash/js/lib/apexcharts.min.js"></script>
+   <script src="../assets/dash/js/flowbite.min.js"></script>
+   <script src="../assets/dash/js/app.js"></script>
+   <script src="../assets/dash/js/nextour-dash.js"></script>
 </body>
 </html>

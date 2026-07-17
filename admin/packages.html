@@ -1,78 +1,191 @@
-<!doctype html>
-<html class="no-js" lang="en">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-   <meta charset="utf-8">
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
    <title>Package Management | NexTour</title>
-   <meta name="viewport" content="width=device-width, initial-scale=1">
-   <link rel="shortcut icon" type="image/x-icon" href="../assets/img/logo/favicon.png">
-   <link rel="stylesheet" href="../assets/css/bootstrap.css">
-   <link rel="stylesheet" href="../assets/css/font-awesome-pro.css">
-   <link rel="stylesheet" href="../assets/css/daterangepicker.css">
-   <link rel="stylesheet" href="../assets/css/spacing.css">
-   <link rel="stylesheet" href="../assets/css/main.css">
-   <link rel="stylesheet" href="../assets/css/nextour-theme.css">
-   <link rel="stylesheet" href="../assets/css/dashboard.css">
+   <link rel="icon" type="image/png" href="../assets/img/logo/favicon.png" sizes="16x16">
+   <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+   <link rel="stylesheet" href="../assets/dash/css/remixicon.css">
+   <link rel="stylesheet" href="../assets/dash/css/lib/apexcharts.css">
+   <link rel="stylesheet" href="../assets/dash/css/style.css">
 </head>
-<body class="nx-dash">
-   <div class="nx-sidebar-overlay"></div>
-   <aside class="nx-sidebar">
-      <div class="nx-sidebar-logo">
-         <a href="../index.html"><img src="../assets/img/logo/nextour-logo-white.svg" alt="NexTour"></a>
-         <div class="nx-sidebar-role">Admin Panel</div>
+<body class="dark:bg-neutral-800 bg-neutral-100 dark:text-white">
+   <aside class="sidebar">
+      <button type="button" class="sidebar-close-btn !mt-4"><i class="ri-close-line"></i></button>
+      <div>
+         <a href="../index.html" class="sidebar-logo">
+            <img src="../assets/img/logo/nextour-logo2.png" alt="NexTour" class="light-logo">
+            <img src="../assets/img/logo/nextour-logo2-white.png" alt="NexTour" class="dark-logo">
+            <img src="../assets/img/logo/nextour-icon.svg" alt="NexTour" class="logo-icon">
+         </a>
       </div>
-      <nav class="nx-sidebar-nav">
-         <ul>
-               <li class="nx-nav-item"><a href="dashboard.html"><i class="fa-solid fa-grid-2"></i> <span>Dashboard</span></a></li>
-               <li class="nx-nav-item"><a href="packages.html"><i class="fa-solid fa-suitcase-rolling"></i> <span>Package Management</span></a></li>
-               <li class="nx-nav-item"><a href="homestays.html"><i class="fa-solid fa-house"></i> <span>Homestay Management</span><span class="nx-nav-badge">4</span></a></li>
-               <li class="nx-nav-item"><a href="bookings.html"><i class="fa-solid fa-calendar-check"></i> <span>Booking Management</span></a></li>
-               <li class="nx-nav-item"><a href="customers.html"><i class="fa-solid fa-users"></i> <span>Customer Management</span></a></li>
-               <li class="nx-nav-item"><a href="vendors.html"><i class="fa-solid fa-user-tie"></i> <span>Vendor Management</span><span class="nx-nav-badge">2</span></a></li>
-               <li class="nx-nav-item"><a href="blogs.html"><i class="fa-solid fa-newspaper"></i> <span>Blog Management</span></a></li>
-               <li class="nx-nav-item"><a href="offers.html"><i class="fa-solid fa-tags"></i> <span>Offers Management</span></a></li>
-               <li class="nx-nav-item"><a href="reviews.html"><i class="fa-solid fa-star"></i> <span>Review Moderation</span><span class="nx-nav-badge">6</span></a></li>
-               <li class="nx-nav-item"><a href="cms.html"><i class="fa-solid fa-file-lines"></i> <span>CMS Pages</span></a></li>
-               <li class="nx-nav-item"><a href="settings.html"><i class="fa-solid fa-gear"></i> <span>Settings</span></a></li>
-            <li class="nx-nav-item"><a href="../index.html"><i class="fa-solid fa-arrow-left-long"></i> <span>Back to site</span></a></li>
+      <div class="sidebar-menu-area">
+         <ul class="sidebar-menu" id="sidebar-menu">
+            <li class="sidebar-menu-group-title">Admin Panel</li>
+            <li class="sidebar-menu-group-title">Main</li>
+            <li>
+               <a href="dashboard.html"><i class="ri-dashboard-line menu-icon"></i><span>Dashboard</span></a>
+            </li>
+            <li class="sidebar-menu-group-title">Catalogue</li>
+            <li>
+               <a href="packages.html"><i class="ri-suitcase-line menu-icon"></i><span>Package Management</span></a>
+            </li>
+            <li>
+               <a href="homestays.html"><i class="ri-home-4-line menu-icon"></i><span>Homestay Management</span><span class="ms-auto text-xs font-semibold bg-primary-600 text-white rounded-full w-5 h-5 flex justify-center items-center shrink-0">4</span></a>
+            </li>
+            <li>
+               <a href="offers.html"><i class="ri-price-tag-3-line menu-icon"></i><span>Offers Management</span></a>
+            </li>
+            <li class="sidebar-menu-group-title">Operations</li>
+            <li>
+               <a href="bookings.html"><i class="ri-calendar-check-line menu-icon"></i><span>Booking Management</span></a>
+            </li>
+            <li>
+               <a href="customers.html"><i class="ri-group-line menu-icon"></i><span>Customer Management</span></a>
+            </li>
+            <li>
+               <a href="vendors.html"><i class="ri-user-star-line menu-icon"></i><span>Vendor Management</span><span class="ms-auto text-xs font-semibold bg-primary-600 text-white rounded-full w-5 h-5 flex justify-center items-center shrink-0">2</span></a>
+            </li>
+            <li>
+               <a href="reviews.html"><i class="ri-star-line menu-icon"></i><span>Review Moderation</span><span class="ms-auto text-xs font-semibold bg-primary-600 text-white rounded-full w-5 h-5 flex justify-center items-center shrink-0">6</span></a>
+            </li>
+            <li class="sidebar-menu-group-title">Content</li>
+            <li>
+               <a href="blogs.html"><i class="ri-article-line menu-icon"></i><span>Blog Management</span></a>
+            </li>
+            <li>
+               <a href="cms.html"><i class="ri-file-list-3-line menu-icon"></i><span>CMS Pages</span></a>
+            </li>
+            <li>
+               <a href="settings.html"><i class="ri-settings-3-line menu-icon"></i><span>Settings</span></a>
+            </li>
+            <li class="sidebar-menu-group-title">&nbsp;</li>
+            <li>
+               <a href="../index.html"><i class="ri-arrow-left-line menu-icon"></i><span>Back to site</span></a>
+            </li>
          </ul>
-      </nav>
+      </div>
    </aside>
-   <div class="nx-main">
-      <header class="nx-topbar">
-         <button class="nx-sidebar-toggle"><i class="fa-solid fa-bars"></i></button>
-         <div class="nx-topbar-search">
-            <i class="fa-solid fa-magnifying-glass"></i>
-            <input type="text" placeholder="Search…">
-         </div>
-         <div class="nx-topbar-right">
-            <a href="#" class="nx-topbar-icon"><i class="fa-regular fa-bell"></i><span class="nx-dot"></span></a>
-            <div class="nx-avatar">
-               <img src="../assets/img/team/two/1.jpg" alt="">
-               <div class="nx-avatar-name d-none d-sm-block">Ronit Das<small>Administrator</small></div>
+   <main class="dashboard-main">
+      <div class="navbar-header border-b border-neutral-200 dark:border-neutral-600">
+         <div class="flex items-center justify-between">
+            <div class="col-auto">
+               <div class="flex flex-wrap items-center gap-[16px]">
+                  <button type="button" class="sidebar-toggle">
+                     <i class="ri-menu-line icon non-active text-2xl"></i>
+                     <i class="ri-arrow-right-line icon active text-2xl"></i>
+                  </button>
+                  <button type="button" class="sidebar-mobile-toggle d-flex !leading-[0]">
+                     <i class="ri-menu-line !text-[30px]"></i>
+                  </button>
+                  <form class="navbar-search">
+                     <input type="text" name="search" placeholder="Search">
+                     <i class="ri-search-line icon"></i>
+                  </form>
+               </div>
+            </div>
+            <div class="col-auto">
+               <div class="flex flex-wrap items-center gap-3">
+                  <button type="button" id="theme-toggle" class="w-10 h-10 bg-neutral-200 dark:bg-neutral-700 dark:text-white rounded-full flex justify-center items-center">
+                     <span id="theme-toggle-dark-icon" class="hidden"><i class="ri-sun-line"></i></span>
+                     <span id="theme-toggle-light-icon" class="hidden"><i class="ri-moon-line"></i></span>
+                  </button>
+                  <button data-dropdown-toggle="dropdownNotification" class="has-indicator w-10 h-10 bg-neutral-200 dark:bg-neutral-700 rounded-full flex justify-center items-center" type="button">
+                     <i class="ri-notification-3-line text-neutral-900 dark:text-white text-xl"></i>
+                  </button>
+                  <div id="dropdownNotification" class="z-10 hidden bg-white dark:bg-neutral-700 rounded-2xl overflow-hidden shadow-lg max-w-[394px] w-full">
+                     <div class="py-3 px-4 rounded-lg bg-primary-50 dark:bg-primary-600/25 m-4 flex items-center justify-between gap-2">
+                        <h6 class="text-lg text-neutral-900 dark:text-white font-semibold mb-0">Notifications</h6>
+                        <span class="w-10 h-10 bg-white dark:bg-neutral-600 text-primary-600 dark:text-white font-bold flex justify-center items-center rounded-full">03</span>
+                     </div>
+                     <div class="scroll-sm !border-t-0">
+                        <div class="max-h-[400px] overflow-y-auto">
+                           <a href="javascript:void(0)" class="flex px-4 py-3 hover:bg-gray-100 dark:hover:bg-gray-600 justify-between gap-1">
+                              <div class="flex items-center gap-3">
+                                 <div class="w-11 h-11 bg-success-100 dark:bg-success-600/25 text-success-600 flex justify-center items-center rounded-full shrink-0"><i class="ri-check-line text-xl"></i></div>
+                                 <div><h6 class="text-sm font-semibold mb-1">Booking confirmed</h6><p class="mb-0 text-sm line-clamp-1">Goa Beach Escape is confirmed</p></div>
+                              </div>
+                              <span class="text-sm text-neutral-500 shrink-0">2h</span>
+                           </a>
+                           <a href="javascript:void(0)" class="flex px-4 py-3 hover:bg-gray-100 dark:hover:bg-gray-600 justify-between gap-1">
+                              <div class="flex items-center gap-3">
+                                 <div class="w-11 h-11 bg-primary-100 dark:bg-primary-600/25 text-primary-600 flex justify-center items-center rounded-full shrink-0"><i class="ri-home-4-line text-xl"></i></div>
+                                 <div><h6 class="text-sm font-semibold mb-1">New homestay request</h6><p class="mb-0 text-sm line-clamp-1">Riverside Cottage awaits review</p></div>
+                              </div>
+                              <span class="text-sm text-neutral-500 shrink-0">1d</span>
+                           </a>
+                        </div>
+                     </div>
+                  </div>
+                  <button data-dropdown-toggle="dropdownProfile" class="flex justify-center items-center rounded-full" type="button">
+                     <img src="../assets/img/team/two/1.jpg" alt="user" class="w-10 h-10 object-cover rounded-full">
+                  </button>
+                  <div id="dropdownProfile" class="z-10 hidden bg-white dark:bg-neutral-700 rounded-lg shadow-lg dropdown-menu-sm p-3">
+                     <div class="py-3 px-4 rounded-lg bg-primary-50 dark:bg-primary-600/25 mb-4 flex items-center justify-between gap-2">
+                        <div>
+                           <h6 class="text-lg text-neutral-900 dark:text-white font-semibold mb-0" id="nx-user-name">Ronit Das</h6>
+                           <span class="text-neutral-500 dark:text-neutral-300" id="nx-user-role">Administrator</span>
+                        </div>
+                     </div>
+                     <ul class="flex flex-col">
+                        <li><a class="text-black dark:text-white px-0 py-2 hover:text-primary-600 flex items-center gap-4" href="settings.html"><i class="ri-user-line text-xl"></i> My Profile</a></li>
+                        <li><a class="text-black dark:text-white px-0 py-2 hover:text-primary-600 flex items-center gap-4" href="../index.html"><i class="ri-arrow-left-line text-xl"></i> Back to site</a></li>
+                        <li><a class="text-black dark:text-white px-0 py-2 hover:text-danger-600 flex items-center gap-4" href="javascript:void(0)" id="nx-logout"><i class="ri-logout-box-r-line text-xl"></i> Log Out</a></li>
+                     </ul>
+                  </div>
+               </div>
             </div>
          </div>
-      </header>
-      <main class="nx-content">
-         <div class="nx-page-head mb-24">
-            <h1 class="nx-page-title">Package Management</h1>
-            <div class="nx-breadcrumb">Home / Packages</div>
-         </div>
-         <div class="mb-24"><a href="package-form.html" class="tp-btn tp-btn-sm"><i class="fa-solid fa-plus"></i> Add Package</a></div><div class="nx-card">
-      <div class="nx-card-head">
-         <h3 class="nx-card-title">Holiday Packages</h3>
-         <div class="d-flex gap-2"><input type="text" class="tp-input" style="height:42px;max-width:220px" placeholder="Search…"><a href="#" class="tp-btn tp-btn-sm">Export</a></div>
       </div>
-      <div class="nx-table-wrap"><table class="nx-table"><thead><tr><th>Package</th><th>Category</th><th>Duration</th><th>Price / person</th><th>Status</th><th>Action</th></tr></thead><tbody><tr><td class="nx-td-user"><img src="../assets/img/tour/01.jpg">Goa Beach Escape</td><td><span class="nx-badge nx-badge--paid">Domestic</span></td><td>4D / 3N</td><td>₹24,500</td><td><span class="nx-badge nx-badge--confirmed">Published</span></td><td><div class="nx-act"><a href="#" class="" title="Edit"><i class="fa-solid fa-pen"></i></a><a href="#" class="nx-act-danger" title="Delete"><i class="fa-solid fa-trash"></i></a></div></td></tr><tr><td class="nx-td-user"><img src="../assets/img/tour/02.jpg">Kerala Backwaters</td><td><span class="nx-badge nx-badge--paid">Domestic</span></td><td>5D / 4N</td><td>₹41,000</td><td><span class="nx-badge nx-badge--confirmed">Published</span></td><td><div class="nx-act"><a href="#" class="" title="Edit"><i class="fa-solid fa-pen"></i></a><a href="#" class="nx-act-danger" title="Delete"><i class="fa-solid fa-trash"></i></a></div></td></tr><tr><td class="nx-td-user"><img src="../assets/img/tour/03.jpg">Bali Adventure</td><td><span class="nx-badge nx-badge--active">International</span></td><td>6D / 5N</td><td>₹92,300</td><td><span class="nx-badge nx-badge--confirmed">Published</span></td><td><div class="nx-act"><a href="#" class="" title="Edit"><i class="fa-solid fa-pen"></i></a><a href="#" class="nx-act-danger" title="Delete"><i class="fa-solid fa-trash"></i></a></div></td></tr><tr><td class="nx-td-user"><img src="../assets/img/tour/04.jpg">Swiss Alps Tour</td><td><span class="nx-badge nx-badge--active">International</span></td><td>7D / 6N</td><td>₹1,84,000</td><td><span class="nx-badge nx-badge--draft">Draft</span></td><td><div class="nx-act"><a href="#" class="" title="Edit"><i class="fa-solid fa-pen"></i></a><a href="#" class="nx-act-danger" title="Delete"><i class="fa-solid fa-trash"></i></a></div></td></tr></tbody></table></div>
-      <div class="d-flex justify-content-between align-items-center mt-20"><span class="nx-help">Showing 1–8 of 42</span>
-      <div class="nx-act"><a href="#"><i class="fa-solid fa-angle-left"></i></a><a href="#" class="active">1</a><a href="#">2</a><a href="#">3</a><a href="#"><i class="fa-solid fa-angle-right"></i></a></div></div>
-   </div>
-      </main>
-   </div>
-   <script src="../assets/js/vendor/jquery.js"></script>
-   <script src="../assets/js/bootstrap-bundle.js"></script>
-   <script src="../assets/js/purecounter.js"></script>
-   <script src="../assets/js/moment.min.js"></script>
-   <script src="../assets/js/daterangepicker.js"></script>
-   <script src="../assets/js/dashboard.js"></script>
+      <div class="dashboard-main-body">
+         <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+            <h6 class="font-semibold mb-0 dark:text-white">Package Management</h6>
+            <ul class="flex items-center gap-[6px]"><li class="font-medium"><span class="dark:text-white">Home</span></li><li class="dark:text-white">-</li><li class="font-medium dark:text-white">Packages</li></ul>
+         </div><div class="grid grid-cols-1 gap-6">
+               <div class="card h-full p-0 rounded-xl border-0 overflow-hidden">
+                  <div class="card-header border-b border-neutral-200 dark:border-neutral-600 bg-white dark:bg-neutral-700 py-4 px-6 flex items-center flex-wrap gap-3 justify-between">
+                     <div class="flex items-center flex-wrap gap-3">
+                        <span class="text-base font-medium text-secondary-light mb-0">Show</span>
+                        <select class="form-select form-select-sm w-auto dark:bg-neutral-600 dark:text-white border-neutral-200 dark:border-neutral-500 rounded-lg">
+                           <option>10</option><option>25</option><option>50</option>
+                        </select>
+                        <form class="navbar-search">
+                           <input type="text" class="bg-white dark:bg-neutral-700 h-10 w-auto" name="search" placeholder="Search">
+                           <i class="ri-search-line icon"></i>
+                        </form>
+                     </div>
+                     <a href="package-form.html" class="btn btn-primary text-sm btn-sm px-3 py-3 rounded-lg flex items-center gap-2"><i class="ri-add-line text-xl"></i> Add Package</a>
+                  </div>
+                  <div class="card-body p-6">
+                     <div class="table-responsive scroll-sm">
+                        <table class="table bordered-table sm-table mb-0">
+                           <thead><tr><th scope="col">Package</th><th scope="col">Category</th><th scope="col">Duration</th><th scope="col">Price / person</th><th scope="col">Status</th><th scope="col">Action</th></tr></thead>
+                           <tbody><tr><td><div class="flex items-center gap-3"><img src="../assets/img/tour/01.jpg" alt="" class="w-10 h-10 rounded-full shrink-0 object-cover"><div class="grow"><span class="text-base mb-0 font-medium">Goa Beach Escape</span><span class="text-sm text-secondary-light block">Goa, India</span></div></div></td><td class="text-center"><span class="bg-primary-100 dark:bg-primary-600/25 text-primary-600 dark:text-primary-400 border border-primary-600 px-4 py-1.5 rounded font-medium text-sm whitespace-nowrap">Domestic</span></td><td>4D / 3N</td><td>₹24,500</td><td class="text-center"><span class="bg-success-100 dark:bg-success-600/25 text-success-600 dark:text-success-400 border border-success-600 px-4 py-1.5 rounded font-medium text-sm whitespace-nowrap">Published</span></td><td class="text-center"><div class="flex items-center gap-2 justify-center"><button type="button" class="bg-info-100 dark:bg-info-600/25 hover:bg-info-200 text-info-600 dark:text-info-400 font-medium w-9 h-9 flex justify-center items-center rounded-full"><i class="ri-eye-line text-lg"></i></button><button type="button" class="bg-success-100 dark:bg-success-600/25 hover:bg-success-200 text-success-600 dark:text-success-400 font-medium w-9 h-9 flex justify-center items-center rounded-full"><i class="ri-edit-line text-lg"></i></button><button type="button" class="bg-danger-100 dark:bg-danger-600/25 hover:bg-danger-200 text-danger-600 dark:text-danger-400 font-medium w-9 h-9 flex justify-center items-center rounded-full"><i class="ri-delete-bin-line text-lg"></i></button></div></td></tr><tr><td><div class="flex items-center gap-3"><img src="../assets/img/tour/02.jpg" alt="" class="w-10 h-10 rounded-full shrink-0 object-cover"><div class="grow"><span class="text-base mb-0 font-medium">Kerala Backwaters</span><span class="text-sm text-secondary-light block">Kerala, India</span></div></div></td><td class="text-center"><span class="bg-primary-100 dark:bg-primary-600/25 text-primary-600 dark:text-primary-400 border border-primary-600 px-4 py-1.5 rounded font-medium text-sm whitespace-nowrap">Domestic</span></td><td>5D / 4N</td><td>₹41,000</td><td class="text-center"><span class="bg-success-100 dark:bg-success-600/25 text-success-600 dark:text-success-400 border border-success-600 px-4 py-1.5 rounded font-medium text-sm whitespace-nowrap">Published</span></td><td class="text-center"><div class="flex items-center gap-2 justify-center"><button type="button" class="bg-info-100 dark:bg-info-600/25 hover:bg-info-200 text-info-600 dark:text-info-400 font-medium w-9 h-9 flex justify-center items-center rounded-full"><i class="ri-eye-line text-lg"></i></button><button type="button" class="bg-success-100 dark:bg-success-600/25 hover:bg-success-200 text-success-600 dark:text-success-400 font-medium w-9 h-9 flex justify-center items-center rounded-full"><i class="ri-edit-line text-lg"></i></button><button type="button" class="bg-danger-100 dark:bg-danger-600/25 hover:bg-danger-200 text-danger-600 dark:text-danger-400 font-medium w-9 h-9 flex justify-center items-center rounded-full"><i class="ri-delete-bin-line text-lg"></i></button></div></td></tr><tr><td><div class="flex items-center gap-3"><img src="../assets/img/tour/03.jpg" alt="" class="w-10 h-10 rounded-full shrink-0 object-cover"><div class="grow"><span class="text-base mb-0 font-medium">Bali Adventure</span><span class="text-sm text-secondary-light block">Bali, Indonesia</span></div></div></td><td class="text-center"><span class="bg-cyan-100 dark:bg-cyan-600/25 text-cyan-600 dark:text-cyan-400 border border-cyan-600 px-4 py-1.5 rounded font-medium text-sm whitespace-nowrap">International</span></td><td>6D / 5N</td><td>₹92,300</td><td class="text-center"><span class="bg-success-100 dark:bg-success-600/25 text-success-600 dark:text-success-400 border border-success-600 px-4 py-1.5 rounded font-medium text-sm whitespace-nowrap">Published</span></td><td class="text-center"><div class="flex items-center gap-2 justify-center"><button type="button" class="bg-info-100 dark:bg-info-600/25 hover:bg-info-200 text-info-600 dark:text-info-400 font-medium w-9 h-9 flex justify-center items-center rounded-full"><i class="ri-eye-line text-lg"></i></button><button type="button" class="bg-success-100 dark:bg-success-600/25 hover:bg-success-200 text-success-600 dark:text-success-400 font-medium w-9 h-9 flex justify-center items-center rounded-full"><i class="ri-edit-line text-lg"></i></button><button type="button" class="bg-danger-100 dark:bg-danger-600/25 hover:bg-danger-200 text-danger-600 dark:text-danger-400 font-medium w-9 h-9 flex justify-center items-center rounded-full"><i class="ri-delete-bin-line text-lg"></i></button></div></td></tr><tr><td><div class="flex items-center gap-3"><img src="../assets/img/tour/04.jpg" alt="" class="w-10 h-10 rounded-full shrink-0 object-cover"><div class="grow"><span class="text-base mb-0 font-medium">Swiss Alps Tour</span><span class="text-sm text-secondary-light block">Switzerland</span></div></div></td><td class="text-center"><span class="bg-cyan-100 dark:bg-cyan-600/25 text-cyan-600 dark:text-cyan-400 border border-cyan-600 px-4 py-1.5 rounded font-medium text-sm whitespace-nowrap">International</span></td><td>7D / 6N</td><td>₹1,84,000</td><td class="text-center"><span class="bg-neutral-100 dark:bg-neutral-600/25 text-neutral-600 dark:text-neutral-400 border border-neutral-600 px-4 py-1.5 rounded font-medium text-sm whitespace-nowrap">Draft</span></td><td class="text-center"><div class="flex items-center gap-2 justify-center"><button type="button" class="bg-info-100 dark:bg-info-600/25 hover:bg-info-200 text-info-600 dark:text-info-400 font-medium w-9 h-9 flex justify-center items-center rounded-full"><i class="ri-eye-line text-lg"></i></button><button type="button" class="bg-success-100 dark:bg-success-600/25 hover:bg-success-200 text-success-600 dark:text-success-400 font-medium w-9 h-9 flex justify-center items-center rounded-full"><i class="ri-edit-line text-lg"></i></button><button type="button" class="bg-danger-100 dark:bg-danger-600/25 hover:bg-danger-200 text-danger-600 dark:text-danger-400 font-medium w-9 h-9 flex justify-center items-center rounded-full"><i class="ri-delete-bin-line text-lg"></i></button></div></td></tr></tbody>
+                        </table>
+                     </div>
+               <div class="flex items-center justify-between flex-wrap gap-2 mt-6">
+                  <span>Showing 1 to 4 of 24 entries</span>
+                  <ul class="pagination flex flex-wrap items-center gap-2 justify-center">
+                     <li class="page-item"><a class="page-link bg-neutral-300 dark:bg-neutral-600 text-secondary-light font-semibold rounded-lg border-0 flex items-center justify-center h-8 w-8" href="javascript:void(0)"><i class="ri-arrow-left-line"></i></a></li>
+                     <li class="page-item"><a class="page-link bg-primary-600 text-white font-semibold rounded-lg border-0 flex items-center justify-center h-8 w-8 text-base" href="javascript:void(0)">1</a></li><li class="page-item"><a class="page-link bg-neutral-300 dark:bg-neutral-600 text-secondary-light font-semibold rounded-lg border-0 flex items-center justify-center h-8 w-8 text-base" href="javascript:void(0)">2</a></li><li class="page-item"><a class="page-link bg-neutral-300 dark:bg-neutral-600 text-secondary-light font-semibold rounded-lg border-0 flex items-center justify-center h-8 w-8 text-base" href="javascript:void(0)">3</a></li>
+                     <li class="page-item"><a class="page-link bg-neutral-300 dark:bg-neutral-600 text-secondary-light font-semibold rounded-lg border-0 flex items-center justify-center h-8 w-8" href="javascript:void(0)"><i class="ri-arrow-right-line"></i></a></li>
+                  </ul>
+               </div>
+                  </div>
+               </div></div>
+      </div>
+      <footer class="d-footer">
+         <div class="flex items-center justify-between gap-3 flex-wrap">
+            <p class="mb-0">© 2026 NexTour. All Rights Reserved.</p>
+            <p class="mb-0">Your next journey starts here.</p>
+         </div>
+      </footer>
+   </main>
+   <script src="../assets/dash/js/lib/jquery-3.7.1.min.js"></script>
+   <script src="../assets/dash/js/lib/apexcharts.min.js"></script>
+   <script src="../assets/dash/js/flowbite.min.js"></script>
+   <script src="../assets/dash/js/app.js"></script>
+   <script src="../assets/dash/js/nextour-dash.js"></script>
 </body>
 </html>

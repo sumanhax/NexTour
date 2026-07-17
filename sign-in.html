@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Sign In | NexTour</title>
+   <link rel="icon" type="image/png" href="assets/img/logo/favicon.png" sizes="16x16">
+   <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+   <link rel="stylesheet" href="assets/dash/css/remixicon.css">
+   <link rel="stylesheet" href="assets/dash/css/style.css">
+</head>
+<body class="dark:bg-neutral-800 bg-neutral-100 dark:text-white">
+
+<section class="bg-white dark:bg-dark-2 flex flex-wrap min-h-[100vh]">
+   <!-- image side -->
+   <div class="lg:w-1/2 lg:block hidden relative">
+      <img src="assets/img/tour/03.jpg" alt="NexTour" class="w-full h-full object-cover absolute inset-0">
+      <div class="absolute inset-0 bg-gradient-to-t from-[#071516]/80 to-[#071516]/20"></div>
+      <div class="relative h-full flex flex-col justify-end p-12 text-white">
+         <h3 class="text-white mb-3">Your next journey starts here.</h3>
+         <p class="text-white/80 mb-0 max-w-[420px]">Manage holiday packages, homestays and bookings — all from one place.</p>
+      </div>
+   </div>
+
+   <!-- form side -->
+   <div class="lg:w-1/2 py-8 px-6 flex flex-col justify-center">
+      <div class="lg:max-w-[464px] mx-auto w-full">
+         <div>
+            <a href="index.html" class="mb-6 inline-block max-w-[200px]">
+               <img src="assets/img/logo/nextour-logo2.png" alt="NexTour" class="light-logo">
+               <img src="assets/img/logo/nextour-logo2-white.png" alt="NexTour" class="dark-logo hidden">
+            </a>
+            <h4 class="mb-3">Sign In to your Account</h4>
+            <p class="mb-8 text-secondary-light text-lg">Welcome back! Please enter your details.</p>
+         </div>
+
+         <!-- error / info alert -->
+         <div id="nx-alert" class="hidden mb-5 px-4 py-3 rounded-lg text-sm border"></div>
+
+         <form id="nx-signin-form" novalidate>
+            <div class="icon-field mb-4 relative">
+               <span class="absolute start-4 top-1/2 -translate-y-1/2 pointer-events-none flex text-xl text-secondary-light">
+                  <i class="ri-mail-line"></i>
+               </span>
+               <input type="email" id="nx-email" required autocomplete="email"
+                      class="form-control h-[56px] ps-11 border-neutral-300 bg-neutral-50 dark:bg-dark-2 rounded-xl" placeholder="Email">
+            </div>
+
+            <div class="relative mb-5">
+               <div class="icon-field">
+                  <span class="absolute start-4 top-1/2 -translate-y-1/2 pointer-events-none flex text-xl text-secondary-light">
+                     <i class="ri-lock-2-line"></i>
+                  </span>
+                  <input type="password" id="nx-password" required autocomplete="current-password"
+                         class="form-control h-[56px] ps-11 border-neutral-300 bg-neutral-50 dark:bg-dark-2 rounded-xl" placeholder="Password">
+               </div>
+               <span id="nx-eye" class="ri-eye-line cursor-pointer absolute end-0 top-1/2 -translate-y-1/2 me-4 text-secondary-light"></span>
+            </div>
+
+            <div class="mt-7">
+               <div class="flex justify-between gap-2 flex-wrap">
+                  <div class="flex items-center">
+                     <input class="form-check-input border border-neutral-300" type="checkbox" id="nx-remember">
+                     <label class="ps-2" for="nx-remember">Remember me</label>
+                  </div>
+                  <a href="forgot.html" class="text-primary-600 font-medium hover:underline">Forgot Password?</a>
+               </div>
+            </div>
+
+            <button type="submit" id="nx-submit"
+                    class="btn btn-primary justify-center text-sm btn-sm px-3 py-4 w-full rounded-xl mt-8 flex items-center gap-2">
+               Sign In
+            </button>
+
+            <div class="mt-8 text-center text-sm">
+               <p class="mb-0">Don't have an account?
+                  <a href="register.html" class="text-primary-600 font-semibold hover:underline">Sign Up</a>
+               </p>
+            </div>
+         </form>
+      </div>
+   </div>
+</section>
+
+<script src="assets/dash/js/app.js"></script>
+<script>
+/* NexTour sign-in — talks to the Express auth API (cookie session). */
+(function () {
+   "use strict";
+   var API = window.NEXTOUR_API || "http://localhost:7500/api/auth";
+
+   var form   = document.getElementById("nx-signin-form");
+   var alertB = document.getElementById("nx-alert");
+   var btn    = document.getElementById("nx-submit");
+   var eye    = document.getElementById("nx-eye");
+   var pwd    = document.getElementById("nx-password");
+
+   // password visibility toggle
+   eye.addEventListener("click", function () {
+      var show = pwd.type === "password";
+      pwd.type = show ? "text" : "password";
+      eye.className = (show ? "ri-eye-off-line" : "ri-eye-line") +
+         " cursor-pointer absolute end-0 top-1/2 -translate-y-1/2 me-4 text-secondary-light";
+   });
+
+   function show(msg, kind) {
+      var tone = kind === "success" ? "success" : "danger";
+      alertB.className = "mb-5 px-4 py-3 rounded-lg text-sm border bg-" + tone +
+         "-100 dark:bg-" + tone + "-600/25 text-" + tone + "-600 border-" + tone + "-600";
+      alertB.textContent = msg;
+   }
+   function hide() { alertB.className = "hidden"; }
+   function busy(on) {
+      btn.disabled = on;
+      btn.textContent = on ? "Signing in…" : "Sign In";
+      btn.classList.toggle("opacity-70", on);
+   }
+
+   // Where each role lands after login.
+   // NOTE: the API's user schema currently allows only 'customer' | 'admin'.
+   // 'vendor' is mapped here so hosts route correctly once that role is added.
+   function landingFor(role) {
+      if (role === "admin") return "admin/dashboard.html";
+      if (role === "vendor") return "vendor/dashboard.html";
+      return "account-dashboard.html";
+   }
+
+   // Already signed in? skip the form.
+   fetch(API + "/me", { credentials: "include" })
+      .then(function (r) { return r.json(); })
+      .then(function (d) { if (d && d.isLoggedIn) location.href = landingFor(d.user.role); })
+      .catch(function () { /* API offline — just show the form */ });
+
+   form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      hide();
+
+      var email = document.getElementById("nx-email").value.trim();
+      var password = pwd.value;
+      if (!email || !password) { show("Please enter your email and password."); return; }
+
+      busy(true);
+      fetch(API + "/sign-in", {
+         method: "POST",
+         credentials: "include",                 // required: the session is an httpOnly cookie
+         headers: { "Content-Type": "application/json" },
+         body: JSON.stringify({ email: email, password: password })
+      })
+      .then(function (res) {
+         return res.json().then(function (data) { return { ok: res.ok, data: data }; });
+      })
+      .then(function (r) {
+         if (!r.ok) { busy(false); show(r.data.message || "Invalid email or password"); return; }
+         // signed in — resolve the role, then route to that role's dashboard
+         return fetch(API + "/me", { credentials: "include" })
+            .then(function (x) { return x.json(); })
+            .then(function (me) {
+               location.href = landingFor(me && me.user ? me.user.role : "customer");
+            });
+      })
+      .catch(function () {
+         busy(false);
+         show("Can't reach the server. Start the API (backend: npm install && npm start) and try again.");
+      });
+   });
+})();
+</script>
+</body>
+</html>

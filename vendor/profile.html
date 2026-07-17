@@ -1,72 +1,186 @@
-<!doctype html>
-<html class="no-js" lang="en">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-   <meta charset="utf-8">
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
    <title>Profile | NexTour</title>
-   <meta name="viewport" content="width=device-width, initial-scale=1">
-   <link rel="shortcut icon" type="image/x-icon" href="../assets/img/logo/favicon.png">
-   <link rel="stylesheet" href="../assets/css/bootstrap.css">
-   <link rel="stylesheet" href="../assets/css/font-awesome-pro.css">
-   <link rel="stylesheet" href="../assets/css/daterangepicker.css">
-   <link rel="stylesheet" href="../assets/css/spacing.css">
-   <link rel="stylesheet" href="../assets/css/main.css">
-   <link rel="stylesheet" href="../assets/css/nextour-theme.css">
-   <link rel="stylesheet" href="../assets/css/dashboard.css">
+   <link rel="icon" type="image/png" href="../assets/img/logo/favicon.png" sizes="16x16">
+   <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+   <link rel="stylesheet" href="../assets/dash/css/remixicon.css">
+   <link rel="stylesheet" href="../assets/dash/css/lib/apexcharts.css">
+   <link rel="stylesheet" href="../assets/dash/css/style.css">
 </head>
-<body class="nx-dash">
-   <div class="nx-sidebar-overlay"></div>
-   <aside class="nx-sidebar">
-      <div class="nx-sidebar-logo">
-         <a href="../index.html"><img src="../assets/img/logo/nextour-logo-white.svg" alt="NexTour"></a>
-         <div class="nx-sidebar-role">Host Dashboard</div>
+<body class="dark:bg-neutral-800 bg-neutral-100 dark:text-white">
+   <aside class="sidebar">
+      <button type="button" class="sidebar-close-btn !mt-4"><i class="ri-close-line"></i></button>
+      <div>
+         <a href="../index.html" class="sidebar-logo">
+            <img src="../assets/img/logo/nextour-logo2.png" alt="NexTour" class="light-logo">
+            <img src="../assets/img/logo/nextour-logo2-white.png" alt="NexTour" class="dark-logo">
+            <img src="../assets/img/logo/nextour-icon.svg" alt="NexTour" class="logo-icon">
+         </a>
       </div>
-      <nav class="nx-sidebar-nav">
-         <ul>
-               <li class="nx-nav-item"><a href="dashboard.html"><i class="fa-solid fa-grid-2"></i> <span>Dashboard</span></a></li>
-               <li class="nx-nav-item"><a href="booking-requests.html"><i class="fa-solid fa-envelope-open-text"></i> <span>Booking Requests</span><span class="nx-nav-badge">3</span></a></li>
-               <li class="nx-nav-item"><a href="properties.html"><i class="fa-solid fa-house"></i> <span>Properties</span></a></li>
-               <li class="nx-nav-item"><a href="rooms.html"><i class="fa-solid fa-bed"></i> <span>Rooms</span></a></li>
-               <li class="nx-nav-item"><a href="images.html"><i class="fa-solid fa-images"></i> <span>Images</span></a></li>
-               <li class="nx-nav-item"><a href="pricing.html"><i class="fa-solid fa-indian-rupee-sign"></i> <span>Pricing</span></a></li>
-               <li class="nx-nav-item"><a href="availability.html"><i class="fa-solid fa-calendar-days"></i> <span>Availability</span></a></li>
-               <li class="nx-nav-item"><a href="profile.html"><i class="fa-solid fa-user"></i> <span>Profile</span></a></li>
-            <li class="nx-nav-item"><a href="../index.html"><i class="fa-solid fa-arrow-left-long"></i> <span>Back to site</span></a></li>
+      <div class="sidebar-menu-area">
+         <ul class="sidebar-menu" id="sidebar-menu">
+            <li class="sidebar-menu-group-title">Host Dashboard</li>
+            <li class="sidebar-menu-group-title">Main</li>
+            <li>
+               <a href="dashboard.html"><i class="ri-dashboard-line menu-icon"></i><span>Dashboard</span></a>
+            </li>
+            <li>
+               <a href="booking-requests.html"><i class="ri-calendar-check-line menu-icon"></i><span>Booking Requests</span><span class="ms-auto text-xs font-semibold bg-primary-600 text-white rounded-full w-5 h-5 flex justify-center items-center shrink-0">3</span></a>
+            </li>
+            <li class="sidebar-menu-group-title">Property</li>
+            <li>
+               <a href="properties.html"><i class="ri-home-4-line menu-icon"></i><span>Properties</span></a>
+            </li>
+            <li>
+               <a href="rooms.html"><i class="ri-hotel-bed-line menu-icon"></i><span>Rooms</span></a>
+            </li>
+            <li>
+               <a href="images.html"><i class="ri-image-line menu-icon"></i><span>Images</span></a>
+            </li>
+            <li>
+               <a href="pricing.html"><i class="ri-money-dollar-circle-line menu-icon"></i><span>Pricing</span></a>
+            </li>
+            <li>
+               <a href="availability.html"><i class="ri-calendar-line menu-icon"></i><span>Availability</span></a>
+            </li>
+            <li class="sidebar-menu-group-title">Account</li>
+            <li>
+               <a href="profile.html"><i class="ri-user-line menu-icon"></i><span>Profile</span></a>
+            </li>
+            <li class="sidebar-menu-group-title">&nbsp;</li>
+            <li>
+               <a href="../index.html"><i class="ri-arrow-left-line menu-icon"></i><span>Back to site</span></a>
+            </li>
          </ul>
-      </nav>
+      </div>
    </aside>
-   <div class="nx-main">
-      <header class="nx-topbar">
-         <button class="nx-sidebar-toggle"><i class="fa-solid fa-bars"></i></button>
-         <div class="nx-topbar-search">
-            <i class="fa-solid fa-magnifying-glass"></i>
-            <input type="text" placeholder="Search…">
-         </div>
-         <div class="nx-topbar-right">
-            <a href="#" class="nx-topbar-icon"><i class="fa-regular fa-bell"></i><span class="nx-dot"></span></a>
-            <div class="nx-avatar">
-               <img src="../assets/img/team/two/1.jpg" alt="">
-               <div class="nx-avatar-name d-none d-sm-block">Aarav Sharma<small>Homestay Host</small></div>
+   <main class="dashboard-main">
+      <div class="navbar-header border-b border-neutral-200 dark:border-neutral-600">
+         <div class="flex items-center justify-between">
+            <div class="col-auto">
+               <div class="flex flex-wrap items-center gap-[16px]">
+                  <button type="button" class="sidebar-toggle">
+                     <i class="ri-menu-line icon non-active text-2xl"></i>
+                     <i class="ri-arrow-right-line icon active text-2xl"></i>
+                  </button>
+                  <button type="button" class="sidebar-mobile-toggle d-flex !leading-[0]">
+                     <i class="ri-menu-line !text-[30px]"></i>
+                  </button>
+                  <form class="navbar-search">
+                     <input type="text" name="search" placeholder="Search">
+                     <i class="ri-search-line icon"></i>
+                  </form>
+               </div>
+            </div>
+            <div class="col-auto">
+               <div class="flex flex-wrap items-center gap-3">
+                  <button type="button" id="theme-toggle" class="w-10 h-10 bg-neutral-200 dark:bg-neutral-700 dark:text-white rounded-full flex justify-center items-center">
+                     <span id="theme-toggle-dark-icon" class="hidden"><i class="ri-sun-line"></i></span>
+                     <span id="theme-toggle-light-icon" class="hidden"><i class="ri-moon-line"></i></span>
+                  </button>
+                  <button data-dropdown-toggle="dropdownNotification" class="has-indicator w-10 h-10 bg-neutral-200 dark:bg-neutral-700 rounded-full flex justify-center items-center" type="button">
+                     <i class="ri-notification-3-line text-neutral-900 dark:text-white text-xl"></i>
+                  </button>
+                  <div id="dropdownNotification" class="z-10 hidden bg-white dark:bg-neutral-700 rounded-2xl overflow-hidden shadow-lg max-w-[394px] w-full">
+                     <div class="py-3 px-4 rounded-lg bg-primary-50 dark:bg-primary-600/25 m-4 flex items-center justify-between gap-2">
+                        <h6 class="text-lg text-neutral-900 dark:text-white font-semibold mb-0">Notifications</h6>
+                        <span class="w-10 h-10 bg-white dark:bg-neutral-600 text-primary-600 dark:text-white font-bold flex justify-center items-center rounded-full">03</span>
+                     </div>
+                     <div class="scroll-sm !border-t-0">
+                        <div class="max-h-[400px] overflow-y-auto">
+                           <a href="javascript:void(0)" class="flex px-4 py-3 hover:bg-gray-100 dark:hover:bg-gray-600 justify-between gap-1">
+                              <div class="flex items-center gap-3">
+                                 <div class="w-11 h-11 bg-success-100 dark:bg-success-600/25 text-success-600 flex justify-center items-center rounded-full shrink-0"><i class="ri-check-line text-xl"></i></div>
+                                 <div><h6 class="text-sm font-semibold mb-1">Booking confirmed</h6><p class="mb-0 text-sm line-clamp-1">Goa Beach Escape is confirmed</p></div>
+                              </div>
+                              <span class="text-sm text-neutral-500 shrink-0">2h</span>
+                           </a>
+                           <a href="javascript:void(0)" class="flex px-4 py-3 hover:bg-gray-100 dark:hover:bg-gray-600 justify-between gap-1">
+                              <div class="flex items-center gap-3">
+                                 <div class="w-11 h-11 bg-primary-100 dark:bg-primary-600/25 text-primary-600 flex justify-center items-center rounded-full shrink-0"><i class="ri-home-4-line text-xl"></i></div>
+                                 <div><h6 class="text-sm font-semibold mb-1">New homestay request</h6><p class="mb-0 text-sm line-clamp-1">Riverside Cottage awaits review</p></div>
+                              </div>
+                              <span class="text-sm text-neutral-500 shrink-0">1d</span>
+                           </a>
+                        </div>
+                     </div>
+                  </div>
+                  <button data-dropdown-toggle="dropdownProfile" class="flex justify-center items-center rounded-full" type="button">
+                     <img src="../assets/img/team/two/1.jpg" alt="user" class="w-10 h-10 object-cover rounded-full">
+                  </button>
+                  <div id="dropdownProfile" class="z-10 hidden bg-white dark:bg-neutral-700 rounded-lg shadow-lg dropdown-menu-sm p-3">
+                     <div class="py-3 px-4 rounded-lg bg-primary-50 dark:bg-primary-600/25 mb-4 flex items-center justify-between gap-2">
+                        <div>
+                           <h6 class="text-lg text-neutral-900 dark:text-white font-semibold mb-0" id="nx-user-name">Aarav Sharma</h6>
+                           <span class="text-neutral-500 dark:text-neutral-300" id="nx-user-role">Homestay Host</span>
+                        </div>
+                     </div>
+                     <ul class="flex flex-col">
+                        <li><a class="text-black dark:text-white px-0 py-2 hover:text-primary-600 flex items-center gap-4" href="profile.html"><i class="ri-user-line text-xl"></i> My Profile</a></li>
+                        <li><a class="text-black dark:text-white px-0 py-2 hover:text-primary-600 flex items-center gap-4" href="../index.html"><i class="ri-arrow-left-line text-xl"></i> Back to site</a></li>
+                        <li><a class="text-black dark:text-white px-0 py-2 hover:text-danger-600 flex items-center gap-4" href="javascript:void(0)" id="nx-logout"><i class="ri-logout-box-r-line text-xl"></i> Log Out</a></li>
+                     </ul>
+                  </div>
+               </div>
             </div>
          </div>
-      </header>
-      <main class="nx-content">
-         <div class="nx-page-head mb-24">
-            <h1 class="nx-page-title">Profile</h1>
-            <div class="nx-breadcrumb">Home / Profile</div>
+      </div>
+      <div class="dashboard-main-body">
+         <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+            <h6 class="font-semibold mb-0 dark:text-white">Profile</h6>
+            <ul class="flex items-center gap-[6px]"><li class="font-medium"><span class="dark:text-white">Home</span></li><li class="dark:text-white">-</li><li class="font-medium dark:text-white">Profile</li></ul>
+         </div><div class="grid grid-cols-1 xl:grid-cols-12 gap-6"><div class="xl:col-span-4">
+               <div class="card h-full p-0 rounded-xl border-0 overflow-hidden">
+                  <div class="card-header border-b border-neutral-200 dark:border-neutral-600 bg-white dark:bg-neutral-700 py-4 px-6">
+                     <h6 class="card-title mb-0 text-lg">Host</h6>
+                  </div>
+                  <div class="card-body p-6"><div class="text-center"><img src="../assets/img/team/two/1.jpg" class="w-28 h-28 rounded-full object-cover mx-auto mb-4" alt=""><h6 class="mb-1">Aarav Sharma</h6><p class="text-secondary-light mb-4">Homestay Host · Sundarbans</p><button class="btn btn-outline-primary text-sm px-4 py-2 rounded-lg">Change photo</button></div></div>
+               </div></div><div class="xl:col-span-8">
+               <div class="card h-full p-0 rounded-xl border-0 overflow-hidden">
+                  <div class="card-header border-b border-neutral-200 dark:border-neutral-600 bg-white dark:bg-neutral-700 py-4 px-6">
+                     <h6 class="card-title mb-0 text-lg">Host Profile</h6>
+                  </div>
+                  <div class="card-body p-6"><div class="grid grid-cols-1 md:grid-cols-2 gap-x-5">
+                        <div class="mb-5">
+                           <label class="inline-block font-semibold text-neutral-600 dark:text-neutral-200 text-sm mb-2">Full name</label>
+                           <input type="text" class="form-control rounded-lg" placeholder="Aarav Sharma">
+                        </div>
+                        <div class="mb-5">
+                           <label class="inline-block font-semibold text-neutral-600 dark:text-neutral-200 text-sm mb-2">Email</label>
+                           <input type="text" class="form-control rounded-lg" placeholder="aarav@email.com">
+                        </div></div><div class="grid grid-cols-1 md:grid-cols-2 gap-x-5">
+                        <div class="mb-5">
+                           <label class="inline-block font-semibold text-neutral-600 dark:text-neutral-200 text-sm mb-2">Phone</label>
+                           <input type="text" class="form-control rounded-lg" placeholder="+91 98300 11223">
+                        </div>
+                        <div class="mb-5">
+                           <label class="inline-block font-semibold text-neutral-600 dark:text-neutral-200 text-sm mb-2">City</label>
+                           <input type="text" class="form-control rounded-lg" placeholder="Kolkata">
+                        </div></div>
+                        <div class="mb-5">
+                           <label class="inline-block font-semibold text-neutral-600 dark:text-neutral-200 text-sm mb-2">About you</label>
+                           <textarea class="form-control rounded-lg" placeholder="Tell guests about yourself…" rows="4"></textarea>
+                        </div>
+                        <div class="flex items-center justify-center gap-3 mt-6">
+                           <button type="button" class="border border-danger-600 bg-hover-danger-200 text-danger-600 text-base px-10 py-[11px] rounded-lg">Cancel</button>
+                           <button type="submit" class="btn btn-primary border border-primary-600 text-base px-10 py-3 rounded-lg">Update Profile</button>
+                        </div></div>
+               </div></div></div>
+      </div>
+      <footer class="d-footer">
+         <div class="flex items-center justify-between gap-3 flex-wrap">
+            <p class="mb-0">© 2026 NexTour. All Rights Reserved.</p>
+            <p class="mb-0">Your next journey starts here.</p>
          </div>
-         <div class="row g-4"><div class="col-xl-8"><div class="nx-card"><h3 class="nx-card-title mb-20">Host Profile</h3>
-   <div class="row"><div class="col-md-6"><div class="nx-field"><label class="nx-label">Full name</label><input type="text" class="tp-input" placeholder="Aarav Sharma" value=""></div></div><div class="col-md-6"><div class="nx-field"><label class="nx-label">Email</label><input type="text" class="tp-input" placeholder="aarav@email.com" value=""></div></div></div>
-   <div class="row"><div class="col-md-6"><div class="nx-field"><label class="nx-label">Phone</label><input type="text" class="tp-input" placeholder="+91 98300 11223" value=""></div></div><div class="col-md-6"><div class="nx-field"><label class="nx-label">City</label><input type="text" class="tp-input" placeholder="Kolkata" value=""></div></div></div>
-   <div class="nx-field"><label class="nx-label">About you</label><textarea class="tp-input" placeholder="Tell guests about yourself…"></textarea></div>
-   <a href="#" class="tp-btn text-center">Update Profile</a></div></div>
-   <div class="col-xl-4"><div class="nx-card text-center"><img src="../assets/img/team/two/1.jpg" style="width:110px;height:110px;border-radius:50%;object-fit:cover;margin-bottom:16px"><h4>Aarav Sharma</h4><p class="nx-help">Homestay Host · Sundarbans</p><a href="#" class="tp-btn tp-btn-sm tp-btn-border">Change photo</a></div></div></div>
-      </main>
-   </div>
-   <script src="../assets/js/vendor/jquery.js"></script>
-   <script src="../assets/js/bootstrap-bundle.js"></script>
-   <script src="../assets/js/purecounter.js"></script>
-   <script src="../assets/js/moment.min.js"></script>
-   <script src="../assets/js/daterangepicker.js"></script>
-   <script src="../assets/js/dashboard.js"></script>
+      </footer>
+   </main>
+   <script src="../assets/dash/js/lib/jquery-3.7.1.min.js"></script>
+   <script src="../assets/dash/js/lib/apexcharts.min.js"></script>
+   <script src="../assets/dash/js/flowbite.min.js"></script>
+   <script src="../assets/dash/js/app.js"></script>
+   <script src="../assets/dash/js/nextour-dash.js"></script>
 </body>
 </html>

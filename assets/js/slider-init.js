@@ -152,6 +152,7 @@
 		},
 		pagination: {
 			el: ".tp-testimonial-pagination",
+			clickable: true,   // let the bottom dashes navigate on click
 		},
 	});
 

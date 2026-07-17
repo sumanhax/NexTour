@@ -23,7 +23,7 @@
    <link rel="stylesheet" href="assets/css/nextour-theme.css">
 </head>
 
-<body>
+<body class="nx-has-fabs">
    <!--[if lte IE 9]>
       <p class="browserupgrade">You are using an <strong>outdated</strong> browser. Please <a href="https://browsehappy.com/">upgrade your browser</a> to improve your experience and security.</p>
       <![endif]-->
@@ -51,11 +51,22 @@
    </div>
    <!-- back to top end -->
 
+   <!-- floating action buttons -->
+   <div class="nx-fab-stack">
+      <button type="button" class="nx-fab nx-fab-chat" id="nx-chat-open" aria-label="Chat with NexTour Assistant" aria-expanded="false" aria-controls="nx-chat">
+         <i class="fa-solid fa-comment-dots" aria-hidden="true"></i>
+         <span class="nx-fab-badge" id="nx-chat-badge">1</span>
+      </button>
+      <a href="https://wa.me/916295672675?text=Hi%2C%20I%20want%20to%20know%20about...." class="nx-fab nx-fab-wa" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">
+         <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+      </a>
+   </div>
+
    <!-- tp-offcanvas start -->
    <div class="tp-offcanvas">
       <div class="tp-offcanvas-header mb-30">
          <div class="tp-offcanvas-logo">
-            <a href="index.html"><img data-width="108" src="assets/img/logo/nextour-logo.svg" alt=""></a>
+            <a href="index.html"><span class="nx-logo-swap nx-logo-offcanvas"><img class="nx-logo-a" src="assets/img/logo/nextour-logo2.png" alt="NexTour"><img class="nx-logo-b" src="assets/img/logo/click2pays.png" alt="Click2Pays" aria-hidden="true"></span></a>
          </div>
          <div class="tp-offcanvas-close">
             <button class="tp-offcanvas-close-button"><i class="fal fa-times"></i></button>
@@ -171,7 +182,7 @@
                <div class="col-xl-2 col-6">
                   <div class="tp-header-logo">
                      <a href="index.html">
-                        <img width="150" src="assets/img/logo/nextour-logo.svg" alt="NexTour">
+                        <span class="nx-logo-swap nx-logo-header"><img class="nx-logo-a" src="assets/img/logo/nextour-logo2.png" alt="NexTour"><img class="nx-logo-b" src="assets/img/logo/click2pays.png" alt="Click2Pays" aria-hidden="true"></span>
                      </a>
                   </div>
                </div>
@@ -386,16 +397,16 @@
                               </li>
                            <li class="has-dropdown">
                               <a href="#">Book Services</a>
-                              <ul class="sub-menu">
-                                 <li><a href="#" data-nx-redirect="flight">Flight Booking</a></li>
-                                 <li><a href="#" data-nx-redirect="hotel">Hotel Booking</a></li>
-                                 <li><a href="#" data-nx-redirect="bus">Bus Booking</a></li>
-                                 <li><a href="#" data-nx-redirect="cruise">Cruise Booking</a></li>
-                                 <li><a href="#" data-nx-redirect="visa">Visa Assistance</a></li>
-                                 <li><a href="#" data-nx-redirect="insurance">Travel Insurance</a></li>
-                                 <li><a href="#" data-nx-redirect="airport-transfer">Airport Transfer</a></li>
-                                 <li><a href="#" data-nx-redirect="car-rental">Car Rental</a></li>
-                              </ul>
+                              <div class="sub-menu nx-svc-menu">
+                                 <a href="#" data-nx-redirect="flight" class="nx-svc-item" title="Flights" aria-label="Flights"><span class="nx-svc-icon"><i class="fa-solid fa-plane-departure"></i></span></a>
+                                 <a href="#" data-nx-redirect="hotel" class="nx-svc-item" title="Hotels" aria-label="Hotels"><span class="nx-svc-icon"><i class="fa-solid fa-hotel"></i></span></a>
+                                 <a href="#" data-nx-redirect="bus" class="nx-svc-item" title="Buses" aria-label="Buses"><span class="nx-svc-icon"><i class="fa-solid fa-bus"></i></span></a>
+                                 <a href="#" data-nx-redirect="cruise" class="nx-svc-item" title="Cruises" aria-label="Cruises"><span class="nx-svc-icon"><i class="fa-solid fa-ship"></i></span></a>
+                                 <a href="#" data-nx-redirect="visa" class="nx-svc-item" title="Visa" aria-label="Visa"><span class="nx-svc-icon"><i class="fa-solid fa-id-card"></i></span></a>
+                                 <a href="#" data-nx-redirect="insurance" class="nx-svc-item" title="Insurance" aria-label="Insurance"><span class="nx-svc-icon"><i class="fa-solid fa-umbrella"></i></span></a>
+                                 <a href="#" data-nx-redirect="airport-transfer" class="nx-svc-item" title="Airport Transfer" aria-label="Airport Transfer"><span class="nx-svc-icon"><i class="fa-solid fa-van-shuttle"></i></span></a>
+                                 <a href="#" data-nx-redirect="car-rental" class="nx-svc-item" title="Car Rental" aria-label="Car Rental"><span class="nx-svc-icon"><i class="fa-solid fa-car"></i></span></a>
+                              </div>
                            </li>
                            <li><a href="offers.html">Offers</a></li>
                            <li class="has-dropdown">
@@ -947,83 +958,69 @@
    <footer>
 
       <!-- tp-footer-area-start -->
-      <div class="tp-footer-area tp-footer-6 z-index-2 pt-115 p-relative" data-bg-color="#0A2540">
+      <div class="tp-footer-area tp-footer-6 z-index-2 pt-90 p-relative" data-bg-color="#0A2540">
          <div class="container">
-            <div class="tp-footer-subscribe-wrap pb-30">
-               <div class="row align-items-center">
-                  <div class="col-xxl-7 col-xl-6 col-lg-5">
-                     <div class="mb-30">
-                        <a href="index.html"><img data-width="150px" src="assets/img/logo/nextour-logo-white.svg" alt="NexTour"></a>
-                        <p class="mt-20" style="color:#b7c5c7;max-width:340px;">Your next journey starts here. Discover handpicked holiday packages and authentic homestays across India and beyond.</p>
-                     </div>
-                  </div>
-                  <div class="col-xxl-5 col-xl-6 col-lg-7 col-md-9">
-                     <div class="tp-footer-three-subscribe-form tp-footer-6-subscribe-form mb-20">
-                        <h3 class="tp-footer-subscribe-title fs-32 fw-600 mb-10" style="color:#fff;">Newsletter</h3>
-                        <p class="mb-25" style="color:#b7c5c7;">Sign up for travel inspiration, new packages and exclusive offers.</p>
-                        <div class="tp-footer-subscribe-form p-relative">
-                           <form action="#" class="p-relative">
-                              <input class="tp-input" type="email" placeholder="Email address">
-                              <button class="tp-footer-subscribe-btn" type="submit">
-                                 <svg width="13" height="12" viewBox="0 0 13 12" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <path d="M11.8999 5.65039H0.650071" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
-                                    <path d="M7.31703 10.6504C7.31703 10.6504 12.3169 6.9679 12.3169 5.65033C12.3169 4.33275 7.31694 0.650391 7.31694 0.650391" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
-                                 </svg>
-                              </button>
-                           </form>
+            <div class="tp-footer-widget-wrap pb-40">
+               <div class="row">
+                  <div class="col-xl-4 col-lg-4 col-md-6">
+                     <div class="tp-footer-widget nx-footer-brand mb-30">
+                        <a href="index.html" class="d-inline-block mb-25"><img class="nx-footer-logo" src="assets/img/logo/nextour-logo2-white.png" alt="NexTour"></a>
+                        <h4 class="nx-footer-brand-title">NexTour Travel Agency</h4>
+                        <p class="nx-footer-address">Salt Lake Sector V, Kolkata,<br>West Bengal 700091, India</p>
+                        <div class="nx-footer-social">
+                           <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                           <a href="https://linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                           <a href="https://youtube.com" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                           <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
                         </div>
                      </div>
                   </div>
-               </div>
-            </div>
-            <div class="tp-footer-widget-wrap pt-75 pb-65" style="border-top:1px solid rgba(255,255,255,.08);">
-               <div class="row">
-                  <div class="col-lg-3 col-md-6 col-sm-6">
+                  <div class="col-xl-3 col-lg-3 col-md-6">
                      <div class="tp-footer-widget mb-30">
-                        <h3 class="tp-footer-widget-title fw-600 mb-15" style="color:#fff;">Company</h3>
+                        <h3 class="tp-footer-widget-title fw-600 mb-25" style="color:#fff;">Quick Links</h3>
                         <div class="tp-footer-widget-menu nx-footer-menu">
                            <ul>
                               <li><a href="about.html">About Us</a></li>
-                              <li><a href="blog.html">Travel Blog</a></li>
-                              <li><a href="testimonial.html">Testimonials</a></li>
-                              <li><a href="contact.html">Contact</a></li>
-                           </ul>
-                        </div>
-                     </div>
-                  </div>
-                  <div class="col-lg-3 col-md-6 col-sm-6">
-                     <div class="tp-footer-widget mb-30">
-                        <h3 class="tp-footer-widget-title fw-600 mb-15" style="color:#fff;">Explore</h3>
-                        <div class="tp-footer-widget-menu nx-footer-menu">
-                           <ul>
-                              <li><a href="packages-domestic.html">Domestic Packages</a></li>
-                              <li><a href="packages-international.html">International Packages</a></li>
+                              <li><a href="packages.html">Holiday Packages</a></li>
                               <li><a href="homestay-list.html">Homestays</a></li>
-                              <li><a href="offers.html">Offers</a></li>
+                              <li><a href="offers.html">Offers & Deals</a></li>
+                              <li><a href="blog.html">Travel Blog</a></li>
+                              <li><a href="contact.html">Contact Us</a></li>
                            </ul>
                         </div>
                      </div>
                   </div>
-                  <div class="col-lg-3 col-md-6 col-sm-6">
+                  <div class="col-xl-2 col-lg-2 col-md-6">
                      <div class="tp-footer-widget mb-30">
-                        <h3 class="tp-footer-widget-title fw-600 mb-15" style="color:#fff;">Book Services</h3>
+                        <h3 class="tp-footer-widget-title fw-600 mb-25" style="color:#fff;">Top Destination</h3>
                         <div class="tp-footer-widget-menu nx-footer-menu">
                            <ul>
-                              <li><a href="#" data-nx-redirect="flight">Flight Booking</a></li>
-                              <li><a href="#" data-nx-redirect="hotel">Hotel Booking</a></li>
-                              <li><a href="#" data-nx-redirect="visa">Visa Assistance</a></li>
-                              <li><a href="#" data-nx-redirect="car-rental">Car Rental</a></li>
+                              <li><a href="packages-domestic.html">Goa Beaches</a></li>
+                              <li><a href="packages-domestic.html">Kerala Backwaters</a></li>
+                              <li><a href="packages-domestic.html">Manali & Shimla</a></li>
+                              <li><a href="packages-international.html">Bali, Indonesia</a></li>
+                              <li><a href="packages-international.html">Dubai, UAE</a></li>
+                              <li><a href="packages-international.html">Thailand Tour</a></li>
                            </ul>
                         </div>
                      </div>
                   </div>
-                  <div class="col-lg-3 col-md-6 col-sm-6">
+                  <div class="col-xl-3 col-lg-3 col-md-6">
                      <div class="tp-footer-widget mb-30">
-                        <h3 class="tp-footer-widget-title fw-600 mb-15" style="color:#fff;">Contact</h3>
-                        <div class="tp-footer-contact nx-footer-contact">
-                           <a href="https://www.google.com/maps" target="_blank" class="location mb-20 d-inline-block" style="color:#b7c5c7;">Salt Lake Sector V, Kolkata, West Bengal 700091</a>
-                           <span class="support d-block mb-10" style="color:#b7c5c7;">Support :</span>
-                           <a href="tel:+911800123456" class="phone" style="color:#fff;">+91 1800 123 456</a>
+                        <h3 class="tp-footer-widget-title fw-600 mb-25" style="color:#fff;">Contact Info</h3>
+                        <div class="nx-footer-contact-list">
+                           <a class="nx-footer-contact-row" href="https://wa.me/911800123456" target="_blank" rel="noopener">
+                              <span class="nx-footer-contact-icon is-whatsapp"><i class="fa-brands fa-whatsapp"></i></span>
+                              <span class="nx-footer-contact-meta"><span class="label">WhatsApp</span><strong>+91 1800 123 456</strong></span>
+                           </a>
+                           <a class="nx-footer-contact-row" href="mailto:hello@nextour.com">
+                              <span class="nx-footer-contact-icon is-mail"><i class="fa-solid fa-envelope"></i></span>
+                              <span class="nx-footer-contact-meta"><span class="label">Mail Us</span><strong>hello@nextour.com</strong></span>
+                           </a>
+                           <a class="nx-footer-contact-row" href="tel:+911800123456">
+                              <span class="nx-footer-contact-icon is-phone"><i class="fa-solid fa-phone"></i></span>
+                              <span class="nx-footer-contact-meta"><span class="label">More Inquiry</span><strong>+91 1800 123 456</strong></span>
+                           </a>
                         </div>
                      </div>
                   </div>
@@ -1064,6 +1061,7 @@
    <script src="assets/js/slider-init.js"></script>
    <script src="assets/js/main.js"></script>
    <script src="assets/js/nextour.js"></script>
+   <script src="assets/js/nextour-chat.js"></script>
 </body>
 
 </html>
